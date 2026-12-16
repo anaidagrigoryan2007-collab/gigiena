@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Общая гигиена — Тренажёр и Конспект (385 вопросов)</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #0f766e;
+    --primary-hover: #0d9488;
+    --primary-light: #ccfbf1;
+    --accent: #0284c7;
+    --ok: #16a34a;
+    --ok-bg: #dcfce7;
+    --err: #dc2626;
+    --err-bg: #fee2e2;
+    --warn: #d97706;
+    --warn-bg: #fef3c7;
+    --border: #e2e8f0;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 40px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #0e7490 100%);
+    color: #fff;
+    padding: 18px 16px 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner { max-width: 920px; margin: 0 auto; }
+  .title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  h1 { margin: 0; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+  .badge-total {
+    background: rgba(255,255,255,0.2);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .nav-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    background: rgba(0,0,0,0.18);
+    padding: 4px;
+    border-radius: 12px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,0.85);
+    padding: 9px 4px;
+    border-radius: 9px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+  .container { max-width: 920px; margin: 16px auto 0; padding: 0 14px; }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+  .controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  label.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  select, input[type="number"], input[type="text"] {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-size: 0.95rem;
+    color: var(--text);
+    background: #fff;
+    width: 100%;
+  }
+  .range-row { display: flex; gap: 8px; align-items: center; }
+  .checkbox-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    margin: 10px 0 14px;
+    font-size: 0.9rem;
+  }
+  .checkbox-row label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .btn {
+    border: none;
+    border-radius: 11px;
+    padding: 12px 18px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.18s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-secondary { background: #e2e8f0; color: var(--text); }
+  .btn-secondary:hover { background: #cbd5e1; }
+  .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+  .btn-sm { padding: 8px 12px; font-size: 0.85rem; border-radius: 9px; }
+  .btn-block { width: 100%; }
+
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .q-num { font-weight: 700; color: var(--primary); font-size: 0.95rem; }
+  .q-topic {
+    font-size: 0.78rem;
+    background: #f1f5f9;
+    color: var(--muted);
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  .multi-hint {
+    display: inline-block;
+    background: var(--warn-bg);
+    color: var(--warn);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 7px;
+    margin-bottom: 10px;
+  }
+  .q-text { font-size: 1.06rem; font-weight: 600; margin: 0 0 16px; color: #0f172a; }
+  .options-list { display: flex; flex-direction: column; gap: 10px; }
+  .option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 15px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: #fff;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+  .option-item:hover:not(.locked) { border-color: #99f6e4; background: #f0fdfa; }
+  .option-item.selected { border-color: var(--accent); background: #f0f9ff; }
+  .option-item.correct { border-color: var(--ok); background: var(--ok-bg); color: #14532d; font-weight: 600; }
+  .option-item.wrong { border-color: var(--err); background: var(--err-bg); color: #7f1d1d; }
+  .option-item.missed { border-color: var(--ok); border-style: dashed; background: #f0fdf4; }
+  .opt-marker {
+    min-width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 2px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-top: 1px;
+    background: #fff;
+  }
+  .option-item.selected .opt-marker { border-color: var(--accent); background: var(--accent); color: #fff; }
+  .option-item.correct .opt-marker { border-color: var(--ok); background: var(--ok); color: #fff; }
+  .option-item.wrong .opt-marker { border-color: var(--err); background: var(--err); color: #fff; }
+
+  .nav-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  .progress-bar-wrap {
+    width: 100%;
+    height: 7px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .progress-bar-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.25s; }
+
+  .study-card { border-left: 4px solid var(--primary); }
+  .study-ans-list {
+    margin: 8px 0 0;
+    padding-left: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .study-ans-list li {
+    background: var(--ok-bg);
+    color: #14532d;
+    padding: 8px 12px;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 0.93rem;
+  }
+  .study-other-list { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 0.86rem; }
+
+  .conspect-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .conspect-pill {
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .conspect-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .conspect-section h2 {
+    margin-top: 0;
+    color: var(--primary);
+    font-size: 1.15rem;
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 8px;
+  }
+  .conspect-section h3 { font-size: 1rem; color: #0f172a; margin: 16px 0 8px; }
+  .conspect-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+  }
+  .fact-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 12px;
+    font-size: 0.9rem;
+  }
+  .fact-box strong { color: var(--primary); display: block; margin-bottom: 4px; }
+  .conspect-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 10px 0; }
+  .conspect-table th, .conspect-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  .conspect-table th { background: #f1f5f9; font-weight: 700; }
+
+  .score-circle {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+    font-weight: 800;
+    font-size: 1.5rem;
+  }
+  .score-circle span { font-size: 0.75rem; font-weight: 600; }
+  .hidden { display: none !important; }
+  .timer-pill {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+  .notice-banner {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="title-row">
+      <h1>Общая гигиена • Стомат 2026</h1>
+      <span class="badge-total" id="totalCounter">385 вопросов</span>
+    </div>
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="train">Тренировка</button>
+      <button class="tab-btn" data-tab="exam">Экзамен</button>
+      <button class="tab-btn" data-tab="study">Заучивание</button>
+      <button class="tab-btn" data-tab="conspect">Конспект</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div id="msg-box" class="notice-banner hidden">
+    <span id="msg-text"></span>
+    <button class="btn btn-sm btn-outline" onclick="hideMsg()">OK</button>
+  </div>
+
+  <!-- ТРЕНИРОВКА -->
+  <section id="tab-train">
+    <div class="card" id="train-setup">
+      <div class="controls-grid">
+        <label class="field">
+          Раздел
+          <select id="train-topic"></select>
+        </label>
+        <label class="field">
+          Диапазон вопросов (№)
+          <div class="range-row">
+            <input type="number" id="train-from" min="1" max="385" value="1">
+            <span>—</span>
+            <input type="number" id="train-to" min="1" max="385" value="385">
+          </div>
+        </label>
+      </div>
+      <div class="checkbox-row">
+        <label><input type="checkbox" id="train-shuffle"> Перемешать вопросы</label>
+        <label><input type="checkbox" id="train-shuffle-opts"> Перемешать варианты ответов</label>
+        <label><input type="checkbox" id="train-only-errors"> Только мои ошибки (<span id="errCountBadge">0</span>)</label>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" style="flex:1;" onclick="startTraining()">Начать тренировку</button>
+        <button class="btn btn-outline" onclick="clearSavedErrors()">Сбросить ошибки</button>
+      </div>
+    </div>
+
+    <div id="train-arena" class="hidden">
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="train-progress"></div></div>
+      <div class="card">
+        <div class="q-meta">
+          <span class="q-num" id="train-q-num">Вопрос 1 из 50</span>
+          <span class="q-topic" id="train-q-topic">Раздел</span>
+        </div>
+        <div id="train-multi-hint" class="multi-hint hidden">Выберите несколько правильных ответов</div>
+        <div class="q-text" id="train-q-text"></div>
+        <div class="options-list" id="train-options"></div>
+        <div class="nav-actions">
+          <button class="btn btn-outline btn-sm" onclick="exitTraining()">← Настройки</button>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-secondary" id="train-prev-btn" onclick="prevTrainQ()">Назад</button>
+            <button class="btn btn-primary" id="train-action-btn" onclick="handleTrainAction()">Проверить</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКЗАМЕН -->
+  <section id="tab-exam" class="hidden">
+    <div class="card" id="exam-setup">
+      <h2 style="margin-top:0; font-size:1.1rem;">Параметры экзамена</h2>
+      <p style="color:var(--muted); font-size:0.9rem; margin-top:0;">
+        Случайная выборка вопросов без подсказок во время прохождения. Результат и разбор всех ошибок — в конце.
+      </p>
+      <div class="controls-grid">
+        <label class="field">
+          Количество вопросов
+          <select id="exam-count">
+            <option value="20">20 вопросов (экспресс)</option>
+            <option value="40" selected>40 вопросов (стандарт)</option>
+            <option value="60">60 вопросов (расширенный)</option>
+            <option value="100">100 вопросов (марафон)</option>
+            <option value="385">Все 385 вопросов</option>
+          </select>
+        </label>
+        <label class="field">
+          Раздел
+          <select id="exam-topic"></select>
+        </label>
+        <label class="field">
+          Таймер
+          <select id="exam-time">
+            <option value="0">Без ограничения времени</option>
+            <option value="20">20 минут</option>
+            <option value="40" selected>40 минут</option>
+            <option value="60">60 минут</option>
+          </select>
+        </label>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="startExam()">Начать экзамен</button>
+    </div>
+
+    <div id="exam-arena" class="hidden">
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="exam-progress"></div></div>
+      <div class="card">
+        <div class="q-meta">
+          <span class="q-num" id="exam-q-num">Вопрос 1 из 40</span>
+          <span class="timer-pill hidden" id="exam-timer">40:00</span>
+          <span class="q-topic" id="exam-q-topic">Раздел</span>
+        </div>
+        <div id="exam-multi-hint" class="multi-hint hidden">Несколько правильных ответов</div>
+        <div class="q-text" id="exam-q-text"></div>
+        <div class="options-list" id="exam-options"></div>
+        <div class="nav-actions">
+          <button class="btn btn-outline btn-sm" onclick="finishExam()">Завершить экзамен</button>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-secondary" id="exam-prev-btn" onclick="prevExamQ()">Назад</button>
+            <button class="btn btn-primary" id="exam-next-btn" onclick="nextExamQ()">Далее →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exam-result" class="hidden">
+      <div class="card" style="text-align:center;">
+        <div class="score-circle" id="exam-score-circle">85%<span>результат</span></div>
+        <h2 id="exam-verdict" style="margin:0 0 6px;">Отлично!</h2>
+        <p id="exam-summary" style="color:var(--muted); margin:0 0 16px;"></p>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="resetExam()">Новый экзамен</button>
+          <button class="btn btn-secondary" onclick="switchTab('train')">В тренировку</button>
+        </div>
+      </div>
+      <div id="exam-review-list"></div>
+    </div>
+  </section>
+
+  <!-- ЗАУЧИВАНИЕ -->
+  <section id="tab-study" class="hidden">
+    <div class="card">
+      <div class="controls-grid">
+        <label class="field">
+          Раздел
+          <select id="study-topic" onchange="renderStudyList()"></select>
+        </label>
+        <label class="field">
+          Поиск по тексту вопроса или ответа
+          <input type="text" id="study-search" placeholder="Например: фтор, ботулизм, 14 м²..." oninput="renderStudyList()">
+        </label>
+      </div>
+      <div class="checkbox-row" style="margin-bottom:0;">
+        <label><input type="checkbox" id="study-show-wrong" checked onchange="renderStudyList()"> Показывать неправильные варианты</label>
+        <label><input type="checkbox" id="study-hide-ans" onchange="renderStudyList()"> Режим самопроверки (скрыть ответы до клика)</label>
+      </div>
+    </div>
+    <div id="study-list"></div>
+  </section>
+
+  <!-- КОНСПЕКТ -->
+  <section id="tab-conspect" class="hidden">
+    <div class="conspect-nav" id="conspect-nav"></div>
+    <div id="conspect-body"></div>
+  </section>
+</main>
+
+<script>
+const CONSPECT_DATA = [
+  {
+    id: "comm",
+    title: "1. Коммунальная гигиена",
+    html: `
+      <div class="card conspect-section">
+        <h2>1. Коммунальная гигиена (Воздух, климат, освещение, вода)</h2>
+        <h3>Атмосферный воздух, погода и климат</h3>
+        <div class="conspect-grid">
+          <div class="fact-box"><strong>Охрана воздуха (технологические меры)</strong>Создание замкнутых технологий. (Зонирование и СЗЗ — планировочные; золопылеулавливание — санитарно-технические).</div>
+          <div class="fact-box"><strong>Парниковый эффект</strong>Связан с повышением содержания в атмосфере <b>диоксида углерода (CO₂)</b>.</div>
+          <div class="fact-box"><strong>Метеотропные реакции</strong>Неблагоприятные реакции при смене погоды. Чаще всего возникают <b>за 1–2 дня до появления синоптического фронта</b>. Обострение ССЗ вероятно при <b>понижении O₂</b>.</div>
+          <div class="fact-box"><strong>Солнечный спектр и УФЛ</strong>Видимый свет: <b>400–760 нм</b>.<br>Эритемное действие УФЛ: <b>321–400 нм</b>.<br>Макс. бактерицидный эффект УФЛ: <b>265 нм</b>.</div>
+          <div class="fact-box"><strong>Адаптация к климату</strong>Жаркий климат: <b>снижение аппетита</b>.<br>Высокие широты (холод): <b>повышение основного обмена</b>.<br>Больным с переутомлением показан <b>тренирующий</b> климат.</div>
+          <div class="fact-box"><strong>Роза ветров и размещение промзоны</strong>Если преобладают западные ветры, а минимальная повторяемость у южных — промзону располагают на <b>юге</b> (с подветренной стороны).</div>
+        </div>
+        <h3>Микроклимат и освещение помещений</h3>
+        <div class="conspect-grid">
+          <div class="fact-box"><strong>Показатели микроклимата</strong>1) Температура воздуха; 2) Влажность; 3) Подвижность воздуха; 4) Температура ограждающих поверхностей. <i>Барометрическое давление не входит!</i></div>
+          <div class="fact-box"><strong>Терморегуляция</strong>Высокая подвижность воздуха усиливает теплоотдачу <b>конвекцией</b>. При низкой температуре нужна <b>низкая влажность и слабая подвижность</b> воздуха. Субъективный метод оценки: <b>шкала Кандрора</b>.</div>
+          <div class="fact-box"><strong>Химические показатели загрязнения воздуха помещений</strong>Окисляемость воздуха и концентрация углекислоты (CO₂). При длительном резорбтивном действии оценивают по <b>среднесуточной ПДК</b>.</div>
+          <div class="fact-box"><strong>Освещение</strong>КЕО определяют <b>светотехническим</b> методом. Световой коэффициент (СК) — отношение остеклённой площади окон к площади пола. Метод ватт учитывает число светильников.</div>
+        </div>
+        <h3>Гигиена воды и водоснабжения</h3>
+        <table class="conspect-table">
+          <tr><th>Показатель / Метод</th><th>Норма / Значение</th></tr>
+          <tr><td>Критерии качества питьевой воды</td><td>Эпидбезопасность, удовлетворительная органолептика, безвредность хим. состава</td></tr>
+          <tr><td>Сухой остаток (макс. физиологический)</td><td><b>1000 мг/л</b></td></tr>
+          <tr><td>Содержание фтора (СанПиН)</td><td><b>0,7–1,5 мг/л</b>. Менее 0,5 мг/л → <b>кариес</b>; более 1,5 мг/л → <b>флюороз</b></td></tr>
+          <tr><td>Избыток нитратного азота</td><td><b>Метгемоглобинемия</b> у детей 1-го года на искусственном вскармливании</td></tr>
+          <tr><td>Санитарно-показательные м/о воды</td><td>Семейство <b>энтеробактерий</b> (постоянно в фекалиях, легко обнаружить)</td></tr>
+          <tr><td>Инфекции, передаваемые водой</td><td>Брюшной тиф, холера, гепатит А, дизентерия Флекснера, лептоспироз (антропозооноз), туляремия, балантидиаз</td></tr>
+          <tr><td>Методы очистки и обеззараживания</td><td>Осветление/обесцвечивание: <b>коагуляция</b>. Физические: <b>кипячение</b>. Химические: <b>хлорирование, озонирование</b>. Специальные: <b>опреснение, обезжелезивание, фторирование</b>.</td></tr>
+          <tr><td>Хлорирование и УФ</td><td>Хлорамины = связанный активный хлор. Хлорпотребность = хлорпоглощаемость + остаточный хлор. Бактерицидна <b>хлорноватистая кислота</b>. При обычных дозах не гибнет <b>вирус гепатита А</b>. УФ: нет денатурации воды.</td></tr>
+        </table>
+      </div>
+    `
+  },
+  {
+    id: "kids",
+    title: "2. Гигиена детей и подростков",
+    html: `
+      <div class="card conspect-section">
+        <h2>2. Гигиена детей и подростков</h2>
+        <div class="conspect-grid">
+          <div class="fact-box"><strong>Акселерация</strong>Более раннее завершение роста у девочек, раннее менархе, увеличение массы тела к году в 3 раза (роста на 47%), более раннее удвоение массы тела у грудных детей.</div>
+          <div class="fact-box"><strong>Биологический возраст</strong>Совокупность морфо-функциональных свойств организма, зависящих от индивидуального темпа роста и развития. Школьники с БВ меньше паспортного → <b>2 группа здоровья</b>.</div>
+          <div class="fact-box"><strong>Показатели физического развития</strong>1) <b>Соматометрические</b>: рост, масса, окружность грудной клетки.<br>2) <b>Соматоскопические</b>: осанка, жироотложение, форма грудной клетки, ног, стопы.<br>3) <b>Физиометрические</b>: ЖЕЛ, мышечная сила рук, становая сила.</div>
+          <div class="fact-box"><strong>Антропометрия</strong>Толщину жировой складки измеряют <b>калипером</b>. Условия: утром в тёплом помещении, на обнажённом теле, в стандартной позе, стандартизированным инструментарием.</div>
+          <div class="fact-box"><strong>Преддошкольный возраст</strong>Относительно равномерное увеличение размеров тела, годовая прибавка <b>5–8 см</b>.</div>
+          <div class="fact-box"><strong>Утомление и физкультура</strong>Лучше снимает умственное утомление <b>игра в футбол</b>. Физкультминутку начинают при появлении <b>первоначальных признаков утомления у большинства учащихся</b>. Урок физкультуры: моторная плотность <b>60–80%</b>, прирост пульса <b>80–100%</b>, восстановление на <b>3-й минуте</b>.</div>
+          <div class="fact-box"><strong>Школьная мебель и расписание</strong>Дистанция сиденья парты должна быть <b>отрицательной</b>. Номер парты определяют по <b>росту</b>. В расписании учитывают трудность предмета, кривую работоспособности, динамический компонент ставят в часы и дни начинающегося утомления.</div>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: "hosp",
+    title: "3. Больничная гигиена",
+    html: `
+      <div class="card conspect-section">
+        <h2>3. Больничная гигиена (ЛПУ и ВБИ)</h2>
+        <div class="conspect-grid">
+          <div class="fact-box"><strong>Нормативы палат и отделений</strong>Площадь на 1 койку в соматическом отделении: не менее <b>7 м²</b>.<br>Минимальный инсоляционный режим: ориентация окон на <b>северо-запад</b>.<br>Окна операционных: на <b>север</b>.</div>
+          <div class="fact-box"><strong>Микроклимат и вентиляция ЛПУ</strong>Оптимальная влажность при кондиционировании: <b>55–60%</b>.<br>Температура в палатах интенсивной терапии, родовых и ожоговых: <b>22°C</b>.<br>Кондукция — нагревание окружающих предметов при контакте с телом.</div>
+          <div class="fact-box"><strong>Застройка и боксы</strong>При смешанной застройке в отдельных корпусах размещают: <b>родильное, детское, инфекционное</b> отделения. Бокс от полубокса отличает <b>наличие отдельного входа с улицы</b>. Для детей до 3 лет боксированных палат должно быть <b>100%</b>.</div>
+          <div class="fact-box"><strong>Вентиляция и бактериальные фильтры</strong>Самостоятельная приточно-вытяжная вентиляция: оперблок, родовые залы, палаты новорождённых, рентгеновские кабинеты.<br>Бактериальные фильтры обязательны: операционные, палаты интенсивной терапии, ожоговые, палаты новорождённых.</div>
+          <div class="fact-box"><strong>Профилактика ВБИ</strong>Главный резервуар ВБИ — <b>бактерионосители</b>. «Критические» предметы ухода стерилизуют <b>в автоклаве</b>.</div>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: "food",
+    title: "4. Гигиена питания",
+    html: `
+      <div class="card conspect-section">
+        <h2>4. Гигиена питания (Нутриенты, витамины, экспертиза, отравления)</h2>
+        <h3>Макронутриенты и режим питания</h3>
+        <table class="conspect-table">
+          <tr><th>Показатель</th><th>Значение / Норма</th></tr>
+          <tr><td>Соотношение Б : Ж : У</td><td><b>1 : 1,2 : 4,6</b></td></tr>
+          <tr><td>Калорические коэффициенты</td><td>Белки и углеводы — <b>4 ккал</b>; жиры — <b>9 ккал</b></td></tr>
+          <tr><td>Суточная норма белка</td><td><b>80–120 г</b> (животные белки — <b>55–60%</b>). Незаменимые АК: триптофан, метионин, лизин, лейцин (+ для детей до 1 года: <b>аргинин, гистидин</b>). Эталон белка: <b>куриное яйцо</b>.</td></tr>
+          <tr><td>Суточная норма жиров</td><td><b>100–120 г</b> (растительные — <b>25–30%</b>). Незаменимые ПНЖК: <b>линолевая, линоленовая</b>.</td></tr>
+          <tr><td>Углеводы в рационе</td><td>Крахмал и гликоген — <b>75%</b>; моно- и дисахариды — <b>20%</b>; клетчатка и пектины — <b>5%</b>. «Защищённые» углеводы: гречневая крупа, кукуруза, капуста, баклажаны.</td></tr>
+          <tr><td>3-разовое питание</td><td>Завтрак <b>30–35%</b>, Обед <b>40–45%</b>, Ужин <b>20–30%</b>.</td></tr>
+          <tr><td>Вода и минералы</td><td>Вода — <b>2/3</b> массы тела. Ca : P = <b>1 : 1,5</b> (оптимально в твороге, молоке). Потребность в йоде: <b>100–150 мкг</b>. Свинец выводит <b>пектин</b>.</td></tr>
+        </table>
+        <h3>Витамины и авитаминозы</h3>
+        <div class="conspect-grid">
+          <div class="fact-box"><strong>Витамин C (аскорбиновая кислота)</strong>Суточная потребность: <b>90 мг</b>. Наименее термоустойчив (разрушается при закладке в холодную воду, кипячении с открытой крышкой). Дефицит: разрыхленность и кровоточивость дёсен, петехии, нарушение синтеза коллагена. Источники: шиповник, чёрная смородина, сладкий перец, цитрусовые.</div>
+          <div class="fact-box"><strong>Витамин A и Каротин</strong>Темновая адаптация оценивает обеспеченность вит. А. Дефицит: кератоз кожи. Источники вит. А: печень рыб и животных, яичный желток, сливочное масло. Каротин: морковь, сладкий перец, абрикосы.</div>
+          <div class="fact-box"><strong>Витамин D</strong>Обмен Ca и P, формирование костной ткани. Дефицит: остеопороз, размягчение/деформация костей. Гипервитаминоз: гиперкальциемия, гиперкальциурия, отложение Ca в органах. Источник: яйца.</div>
+          <div class="fact-box"><strong>Витамины группы B, PP, E, K</strong>B₁ (тиамин): обмен углеводов, дефицит — «бери-бери».<br>B₁₂: кроветворение (рыба, печень).<br>PP: дефицит — <b>пеллагра</b> (дерматит, диарея, деменция).<br>E: антиоксидант.<br>K: капуста, шпинат, зелень.</div>
+        </div>
+        <h3>Пищевые отравления и экспертиза</h3>
+        <div class="conspect-grid">
+          <div class="fact-box"><strong>Стафилококковый токсикоз</strong>Источник: человек (ангина, панариций, ожоги). Продукты: молоко от маститных животных, заварной крем (не накапливается при <b>4°C</b>). Инкубация: <b>1–6 часов</b>. Инактивация энтеротоксина: <b>120°C — 35 мин</b>.</div>
+          <div class="fact-box"><strong>Ботулизм</strong>Возбудитель: строгий <b>анаэроб</b> (споры в почве, иле, на овощах). Причины: домашние консервы (грибные, овощные), солёная рыба, осетровые. Самый сильный бактериальный токсин. Клиника: диплопия, дисфония, дисфагия.</div>
+          <div class="fact-box"><strong>Микотоксикозы</strong><b>Эрготизм</b> («антонов огонь») — спорынья.<br><b>Алиментарно-токсическая алейкия</b> — перезимовавшее зерно (поражение кроветворной системы).<br><b>Фузариотоксикозы</b> — психические расстройства.<br><b>Афлотоксины</b> — канцерогенный эффект на печень.</div>
+          <div class="fact-box"><strong>Грибы, радионуклиды и экспертиза</strong>Бледная поганка (аманитин): рвота «кофейной гущей», холероподобный стул с кровью. Мухомор: сужение зрачков, галлюцинации, слюнотечение. Радионуклиды в пище: <b>цезий-137, стронций-90</b>. Кремовые изделия с <b>заварным кремом</b> самые опасные. Мясные консервы хранят не более <b>5 лет</b>.</div>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: "work",
+    title: "5. Гигиена труда",
+    html: `
+      <div class="card conspect-section">
+        <h2>5. Гигиена труда и профзаболевания</h2>
+        <div class="conspect-grid">
+          <div class="fact-box"><strong>Производственная пыль и пневмокониозы</strong>ПДК нетоксической пыли: <b>10 мг/м³</b>.<br>Силикоз: <b>кварцевая пыль</b>.<br>Асбестоз: <b>силикатоз</b> (асбест — промышленный канцероген).<br>«Фермерское лёгкое»: <b>плесневые грибы</b>.<br>Проф. бронхиальная астма: <b>волосяная пыль</b>.<br>В угольной шахте применяют <b>мокрое бурение</b>.</div>
+          <div class="fact-box"><strong>Вибрация, шум, ультра- и инфразвук</strong>Локальная вибрация: спазм капилляров, снижение вибрационной чувствительности. Общая: гипертензия. Способствует: <b>переохлаждение</b>.<br>Шум: кохлеарный неврит (опаснее <b>высокочастотный</b>).<br>Инфразвук: самая опасная частота <b>8 Гц</b>.<br>Ультразвук: поражение нервной системы; защита — <b>ограничение контакта с озвучиваемыми средами</b>.</div>
+          <div class="fact-box"><strong>Промышленные яды</strong><b>CO (угарный газ)</b>: карбоксигемоглобин.<br><b>Ртуть</b>: лимфоцитоз.<br><b>Свинец</b>: депонируется в костях, гипестезия на кистях и стопах, выводится пектином.<br><b>Сернистый ангидрид</b>: атрофический ринит.<br><b>ФОС (пестициды)</b>: высокая токсичность, снижают холинэстеразу крови.</div>
+          <div class="fact-box"><strong>Расследование профзаболеваний</strong>Опасные факторы ведут к <b>травме</b>. Диагноз острого профзаболевания меняют в <b>клинике профзаболеваний</b>. Извещение о хроническом ПЗ направляют в Роспотребнадзор в течение <b>3-х суток</b>, срок расследования — <b>2 недели</b>.</div>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: "rad",
+    title: "6. Радиационная гигиена",
+    html: `
+      <div class="card conspect-section">
+        <h2>6. Радиационная гигиена</h2>
+        <table class="conspect-table">
+          <tr><th>Понятие / Параметр</th><th>Правильный ответ по тестам</th></tr>
+          <tr><td>Естественный vs Искусственный фон</td><td>Естественный: <b>космическое излучение</b>. Искусственный: <b>последствия техногенных радиационных катастроф</b>.</td></tr>
+          <tr><td>Виды и биоэффективность</td><td>Ионизирующее: <b>гамма-излучение</b>. Наибольшая биологическая эффективность (плотность ионизации): <b>альфа-излучение</b>.</td></tr>
+          <tr><td>Единицы измерения</td><td>Поглощённая доза: <b>Грей</b>. Активность: <b>Беккерель</b>.</td></tr>
+          <tr><td>Группы критических органов</td><td>1 группа: <b>красный костный мозг</b>.<br>2 группа: <b>желудочно-кишечный тракт</b>.<br>3 группа: <b>кожа</b>.</td></tr>
+          <tr><td>Дозы и эффекты</td><td>Нестохастический эффект: <b>острая лучевая болезнь</b>. Первые изменения в крови: <b>25 Р</b>. ПДД для персонала группы А: <b>2 бэра/год</b>. Повреждающее действие ИИ снижает <b>холод</b>.</td></tr>
+          <tr><td>Защита и контроль в медицине</td><td>Защита от бета-излучения: <b>стекло</b>. От нейтронов: материалы с большим количеством атомов <b>водорода</b>. Медосмотры при работе с открытыми ИИ: <b>1 раз в 12 месяцев</b>. Нормативное время работы рентген-кабинета: <b>2,5 часа/смену (15 ч/неделю)</b>. «Правило 10 дней» — для <b>женщин детородного возраста</b>.</td></tr>
+        </table>
+      </div>
+    `
+  },
+  {
+    id: "stom",
+    title: "7. Гигиена труда стоматологов",
+    html: `
+      <div class="card conspect-section">
+        <h2>7. Гигиена труда врачей-стоматологов (вопросы 367–385)</h2>
+        <div class="conspect-grid">
+          <div class="fact-box"><strong>Кабинет, вентиляция и свет</strong>Минимальная площадь на 1 стоматологическое кресло (без доп. оборудования): <b>14 м²</b>.<br>Вентиляция: <b>приточно-вытяжная с механическим побуждением</b>.<br>Общее освещение рабочего столика и зоны манипуляций: <b>не менее 500 люкс</b>.<br>Причина астенопии (утомления глаз): <b>резкий перепад яркости</b> между операционным полем и кабинетом.</div>
+          <div class="fact-box"><strong>Эргономика и профпатологии</strong>Оптимальная поза: <b>сидя с прямой спиной, бёдра и голени под углом 90–105°, стопы полностью на полу</b>.<br>Варикоз нижних конечностей: заболевание от <b>вынужденной статической позы</b>.<br>Синдром запястного канала: компрессия <b>срединного нерва</b>.<br>Шум и вибрация наконечников: <b>нейросенсорная тугоухость и ангиоспастические нарушения пальцев рук</b>.</div>
+          <div class="fact-box"><strong>Химические и физические факторы</strong>Полимеризация пластмасс: выделяется <b>метилметакрилат</b>.<br>Серебряная амальгама: риск <b>меркуриализма</b> (интоксикации ртутью).<br>Фотополимеризационные лампы: опасен <b>синий свет видимого спектра (400–500 нм)</b>.<br>Аллергия на латекс: <b>нитриловые или неопреновые неопудренные перчатки</b>.</div>
+          <div class="fact-box"><strong>Инфекционная и лучевая безопасность</strong>Смена одноразовой маски: <b>каждые 2–3 часа или сразу при её увлажнении</b>.<br>Гигиеническая антисептика рук втиранием: <b>не менее 20–30 секунд</b>.<br>Турбинный наконечник: опасен <b>мелкодисперсный аэрозоль</b> (снижает на 80–90% <b>мощный пылесос / эвакуатор аэрозоля</b>).<br>Укол/порез загрязнённым инструментом: <b>снять перчатку рабочей поверхностью внутрь, выдавить каплю крови из ранки, вымыть руки с мылом и обработать 70% спиртом</b>.<br>Рентген у кресла: <b>свинцовый фартук или защитная ширма, соблюдение дистанции</b>.</div>
+        </div>
+      </div>
+    `
+  }
+];
+
+const QUESTIONS = [
+  // 1-52: Коммунальная гигиена
+  { id: 1, t: "Коммунальная гигиена", q: "К числу технологических мероприятий по охране атмосферного воздуха относится:", o: ["зонирование территории города", "использование золопылеулавливающих установок", "организация зон санитарной охраны", "создание замкнутых технологий"], a: [3] },
+  { id: 2, t: "Коммунальная гигиена", q: "Обострение сердечно-сосудистых заболеваний у пациентов наиболее вероятно, когда содержание кислорода в атмосфере:", o: ["незначительно повышается", "существенно повышается", "не изменяется", "понижается", "изменяется в любом из указанных направлений"], a: [3] },
+  { id: 3, t: "Коммунальная гигиена", q: "Неблагоприятные реакции, связанные с изменением погодных условий называются:", o: ["простудными", "сезонными", "метеотропными", "циркадными", "климатообразующими"], a: [2] },
+  { id: 4, t: "Коммунальная гигиена", q: "Наиболее часто метеотропные реакции наблюдаются:", o: ["за 1 – 2 дня до появления синоптического фронта", "за 5 – 10 дней до появления синоптического фронта", "в момент прохождения фронта", "спустя 1 – 2 дня после прохождения синоптического фронта", "спустя 5 – 10 дней после прохождения синоптического фронта"], a: [0] },
+  { id: 5, t: "Коммунальная гигиена", q: "Видимая часть солнечного спектра занимает диапазон волн длиной (нм):", o: ["180 – 760", "274 – 760", "320 – 760", "400 – 760", "более 760"], a: [3] },
+  { id: 6, t: "Коммунальная гигиена", q: "Наибольший бактерицидный эффект УФЛ отмечается при длине волны около (нм):", o: ["270", "265", "185"], a: [1] },
+  { id: 7, t: "Коммунальная гигиена", q: "Погоду определяет комплекс метеорологических факторов:", o: ["интенсивность солнечной радиации", "изменение электрического состояния атмосферы", "атмосферное давление", "температура воздуха", "влажность", "движение воздушных масс (скорость)"], a: [0, 1, 2, 3, 4, 5] },
+  { id: 8, t: "Коммунальная гигиена", q: "Процесс адаптации к условиям жаркого климата сопровождается:", o: ["снижением аппетита", "повышением аппетита", "увеличением основного обмена", "понижением температуры кожи", "сужением сосудов кожи"], a: [0] },
+  { id: 9, t: "Коммунальная гигиена", q: "При длительном проживании в районах высоких широт уровень основного обмена:", o: ["понижается", "не изменяется", "повышается", "вначале понижается, затем повышается", "вначале повышается, затем понижается"], a: [2] },
+  { id: 10, t: "Коммунальная гигиена", q: "Неблагоприятное влияние атмосферных загрязнений на организм человека в результате длительного резорбтивного действия оценивается по:", o: ["максимально разовой ПДК", "среднесуточной ПДК", "фоновой концентрации", "ПДК в воздухе рабочей зоны"], a: [1] },
+  { id: 11, t: "Коммунальная гигиена", q: "Одновременно с отбором проб воздуха для его анализа фиксируют параметры:", o: ["направление и скорость ветра", "рельеф местности", "температуру и влажность воздуха", "атмосферное давление", "состояние подстилающей поверхности"], a: [0, 2, 3, 4] },
+  { id: 12, t: "Коммунальная гигиена", q: "Микроклимат характеризуется комплексом следующих показателей:", o: ["температурой воздуха", "барометрическим давлением", "влажностью воздуха", "подвижностью воздуха", "температурой ограждающих поверхностей"], a: [0, 2, 3, 4] },
+  { id: 13, t: "Коммунальная гигиена", q: "К числу химических показателей загрязнения воздуха помещений относится:", o: ["концентрация пыли", "содержание радона", "окисляемость воздуха", "коэффициент униполярности", "концентрация углекислоты"], a: [2, 4] },
+  { id: 14, t: "Коммунальная гигиена", q: "Высокая подвижность воздуха обусловливает:", o: ["усиление теплопотерь путем теплоизлучения", "усиление теплопотерь путем кондукции", "усиление теплопотерь путем конвекции", "затруднение отдачи тепла путем теплоизлучения", "затруднение отдачи тепла путем испарения"], a: [2] },
+  { id: 15, t: "Коммунальная гигиена", q: "К числу субъективных методов оценки микроклимата относится:", o: ["определение температуры кожи", "исследование потоотделения", "определение температурного градиента", "оценка теплоощущений по шкале Кандрора", "все вышеперечисленное"], a: [3] },
+  { id: 16, t: "Коммунальная гигиена", q: "В соответствии с розой ветров преобладающим направлением является западное. Минимальная повторяемость характерна для южных ветров. В этом случае промышленная зона по отношению к селитебной должна располагаться на:", o: ["западе", "востоке", "севере", "юге", "юго-западе"], a: [3] },
+  { id: 17, t: "Коммунальная гигиена", q: "Парниковый эффект связан с повышением в атмосфере содержания:", o: ["диоксида азота", "диоксида серы", "диоксида углерода", "озона"], a: [2] },
+  { id: 18, t: "Коммунальная гигиена", q: "Больным с переутомлением показано санаторное лечение в условиях климата:", o: ["щадящего", "трениющего", "раздражающего"], a: [1] },
+  { id: 19, t: "Коммунальная гигиена", q: "Эритемным действием обладают УФЛ, имеющие длину волны, (нм):", o: ["12 – 180", "181 – 274", "274 – 320", "321 – 400"], a: [3] },
+  { id: 20, t: "Коммунальная гигиена", q: "К климатообразующим факторам относятся:", o: ["географическая широта и долгота", "особенности циркуляции атмосферы", "особенности рельефа местности", "деятельность человека (осушение болот, посадка лесозащитных полос, создание искусственных водохранилищ и т.д.)"], a: [0, 1, 2, 3] },
+  { id: 21, t: "Коммунальная гигиена", q: "Для обеспечения благоприятных условий терморегуляции при низкой температуре в помещении необходимо создать:", o: ["низкую влажность и достаточную подвижность воздуха", "низкую влажность и слабую подвижность воздуха", "высокую влажность и достаточную подвижность воздуха", "высокую влажность и слабую подвижность воздуха"], a: [1] },
+  { id: 22, t: "Коммунальная гигиена", q: "Коэффициент естественной освещенности (КЕО) помещений определяется следующим методом:", o: ["графоаналитическим", "светотехническим", "экспресс-экспериментальным", "геометрическим"], a: [1] },
+  { id: 23, t: "Коммунальная гигиена", q: "Оценка уровня искусственной освещенности методом ватт проводится с учетом:", o: ["высоты помещения", "глубины заложения", "угла отверстия", "числа светильников", "всех перечисленных показателей"], a: [3] },
+  { id: 24, t: "Коммунальная гигиена", q: "Световой коэффициент – это:", o: ["величина освещенности, рассчитанная методом ватт", "процент освещенности в помещении от наружной освещенности", "отношение остекленной площади окон к площади пола", "отношение глубины помещения к высоте верхнего края окна над полом", "расстояние от окна до противоположной стены"], a: [2] },
+  { id: 25, t: "Коммунальная гигиена", q: "Избыточное количество нитратного азота в питьевой воде вызывает у детей первого года жизни, находящихся на искусственном вскармливании, развитие:", o: ["аллергии", "дисбактериоза", "метгемоглобинемии", "кариеса", "флюороза"], a: [2] },
+  { id: 26, t: "Коммунальная гигиена", q: "Максимальным, физиологически допустимым уровнем сухого остатка в питьевой воде считается:", o: ["300 мг/л", "500 мг/л", "1000 мг/л", "1500 мг/л", "2000 мг/л"], a: [2] },
+  { id: 27, t: "Коммунальная гигиена", q: "Источник местного (нецентрализованного) водоснабжения должен отвечать следующим гигиеническим требованиям:", o: ["отсутствие в ближайшем окружении источника загрязнения", "вода источника должна быть безопасна в эпидемиологическом отношении", "вода источника должна быть приятна на вкус и внешний вид"], a: [0, 1, 2] },
+  { id: 28, t: "Коммунальная гигиена", q: "Содержание фтора в питьевой воде (по СанПиН на централизованное хозяйственно-питьевое водоснабжение) составляет (в мг/л):", o: ["0,3-0,5", "0,5-0,7", "0,7-1,5", "1,5-2,1", "2,1-3,0"], a: [2] },
+  { id: 29, t: "Коммунальная гигиена", q: "Избыточное содержание фтора (более 1,5 мг/л) в питьевой воде способствует развитию у населения:", o: ["кариеса зубов", "рахита", "уролитиаза", "флюороза"], a: [3] },
+  { id: 30, t: "Коммунальная гигиена", q: "К числу основных критериев качества питьевой воды относится:", o: ["безопасность в эпидемическом отношении", "удовлетворительная органолептика", "безвредность по химическому составу", "физиологическая полноценность"], a: [0, 1, 2] },
+  { id: 31, t: "Коммунальная гигиена", q: "Недостаточное (менее 0,5 мг/л) содержание фтора в питьевой воде способствует развитию у населения:", o: ["флюороза", "рахита", "уролитиаза", "кариеса"], a: [3] },
+  { id: 32, t: "Коммунальная гигиена", q: "Основанием для выбора семейства энтеробактерий в качестве санитарно-показательного микроорганизма при контроле эпидбезопасности питьевой воды явилось:", o: ["большая их резистентность по сравнению с патогенными кишечными бактериями к воздействию факторов внешней среды, в том числе дезинфицирующих агентов", "большая их резистентность по сравнению с энтеровирусами", "легкость и быстрота обнаружения", "постоянство присутствия в фекалиях человека", "все вышеперечисленные особенности"], a: [2, 3] },
+  { id: 33, t: "Коммунальная гигиена", q: "Водный фактор играет роль в распространении:", o: ["балантидиаза", "лептоспироза", "туляремии", "брюшного тифа"], a: [0, 1, 2, 3] },
+  { id: 34, t: "Коммунальная гигиена", q: "Водный фактор играет ведущую роль в распространении:", o: ["вирусного гепатита А", "брюшного тифа", "дизентерии Флекснера", "всех вышеперечисленных заболеваний"], a: [3] },
+  { id: 35, t: "Коммунальная гигиена", q: "Водный фактор играет роль в распространении бактериальной инфекции:", o: ["амебная дизентерия", "гепатит А", "лямблиоз", "холера", "эпидемический паротит"], a: [3] },
+  { id: 36, t: "Коммунальная гигиена", q: "Водный путь является основным фактором передачи такого антропозооноза как:", o: ["дизентерия", "легионеллез", "эпидемический гепатит", "лептоспироз", "полиомиелит"], a: [3] },
+  { id: 37, t: "Коммунальная гигиена", q: "Для артезианских вод характерно:", o: ["низкая минерализация", "благоприятная органолептика", "постоянство солевого состава", "низкое бактериальное загрязнение"], a: [1, 2, 3] },
+  { id: 38, t: "Коммунальная гигиена", q: "Норма потребления воды на 1 человека зависит от:", o: ["степени благоустройства жилья", "климатического района", "этажности застройки", "водообильности источника водоснабжения"], a: [0, 1] },
+  { id: 39, t: "Коммунальная гигиена", q: "Общие гигиенические требования к качеству воды поверхностных и подземных источников централизованного хозяйственно-питьевого водоснабжения предъявляются к показателям:", o: ["мутность", "цветность", "сухой остаток", "хлориды", "сульфаты", "химические вещества техногенного происхождения"], a: [2, 3, 4, 5] },
+  { id: 40, t: "Коммунальная гигиена", q: "К методам осветления и обесцвечивания воды относится:", o: ["УФ-облучение", "обесфторивание", "кипячение", "коагуляция", "все вышеперечисленное"], a: [3] },
+  { id: 41, t: "Коммунальная гигиена", q: "К физическим методам обеззараживания воды относится:", o: ["дезактивация", "кипячение", "флокуляция", "бромирование"], a: [1] },
+  { id: 42, t: "Коммунальная гигиена", q: "К химическим методам обеззараживания воды относится:", o: ["озонирование", "фторирование", "хлорирование", "дегазация", "обезжелезивание"], a: [0, 2] },
+  { id: 43, t: "Коммунальная гигиена", q: "К специальным методам улучшения качества воды относится:", o: ["озонирование", "опреснение", "кипячение", "коагуляция"], a: [1] },
+  { id: 44, t: "Коммунальная гигиена", q: "К специальным методам улучшения качества воды относится:", o: ["озонирование", "обезжелезивание", "обработка УФЛ", "фторирование"], a: [1, 3] },
+  { id: 45, t: "Коммунальная гигиена", q: "Вода подземного источника подлежит обеззараживанию при:", o: ["непостоянстве химического состава", "обнаружении колиформных бактерий в 100мл", "увеличении концентрации азотсодержащих соединений", "во всех перечисленных случаях"], a: [1, 2] },
+  { id: 46, t: "Коммунальная гигиена", q: "Преимуществом УФ обеззараживания воды является:", o: ["отсутствие явления денатурации воды", "наличие способа контроля за эффективностью обеззараживания", "наличие свойства последействия", "возможность обработки воды любого физико-химического состава", "отсутствие явления реактивации после обработки УФЛ"], a: [0] },
+  { id: 47, t: "Коммунальная гигиена", q: "Хлор в виде хлораминов называется:", o: ["свободный активный хлор", "связанный активный хлор", "хлорпотребность", "остаточный хлор"], a: [1] },
+  { id: 48, t: "Коммунальная гигиена", q: "Количество мг активного хлора, необходимое для взаимодействия с органическими веществами в 1 л воды, называется:", o: ["свободным активным хлором", "связанным активным хлором", "хлорпоглощаемостью воды", "оптимальной дозой хлора"], a: [2] },
+  { id: 49, t: "Коммунальная гигиена", q: "При хлорировании воды нормальными дозами не погибает такой возбудитель как:", o: ["дизентерийная палочка", "холерный вибрион", "вирус инфекционного гепатита", "палочка брюшного тифа"], a: [2] },
+  { id: 50, t: "Коммунальная гигиена", q: "Хлорпотребность воды слагается из:", o: ["хлорпоглощаемости и остаточного хлора", "хлорпоглощаемости и свободного активного хлора", "хлорпоглощаемости и связанного активного хлора"], a: [0] },
+  { id: 51, t: "Коммунальная гигиена", q: "Преимуществом хлорирования, как метода обеззараживания воды, является:", o: ["простота и дешевизна", "эффективность в отношении патогенных бактерий и вирусов", "возможность автоматизации процесса", "наличие способа контроля за эффективностью"], a: [0, 1, 2, 3] },
+  { id: 52, t: "Коммунальная гигиена", q: "Бактерицидное действие хлора определяется в основном концентрацией:", o: ["соляной кислоты", "хлорноватистой кислоты", "ионов водорода", "гипохлоритных ионов"], a: [1] },
+
+  // 53-69: Гигиена детей и подростков
+  { id: 53, t: "Гигиена детей и подростков", q: "Ускорение темпов роста и развития организма детей (акселерация) подтверждается:", o: ["удлинением продолжительности жизни", "более ранним завершением роста у девочек", "появлением менархе в более ранние сроки", "увеличением массы тела ребенка к году в 3 раза, а роста на 47%", "более раннее удвоением массы тела у грудных детей"], a: [1, 2, 3, 4] },
+  { id: 54, t: "Гигиена детей и подростков", q: "Для расчета стандартов физического развития однородная статистическая совокупность данных отбирается по следующим признакам:", o: ["год рождения, здоровье, пол, отсутствие заболеваний в течение года, место жительства, социальное положение родителей", "возраст, пол, место жительства, отсутствие заболеваний в течение года, национальность", "возраст, пол, этническая группа, место жительства, здоровье", "год рождения, пол, здоровье, национальность родителей, место жительства"], a: [2] },
+  { id: 55, t: "Гигиена детей и подростков", q: "Биологический возраст – это:", o: ["период от рождения до момента обследования ребенка", "период от зачатия до момента рождения ребенка", "период от зачатия до момента обследования", "совокупность морфо-функциональных свойств организма, зависящих от индивидуального темпа роста и развития"], a: [3] },
+  { id: 56, t: "Гигиена детей и подростков", q: "Показатели физического развития детей и подростков делятся на:", o: ["соматометрические", "соматоскопические", "физиометрические", "физиоскопические"], a: [0, 1, 2] },
+  { id: 57, t: "Гигиена детей и подростков", q: "К соматометрическим признакам физического развития относится:", o: ["жизненная емкость легких", "развитие мускулатуры", "окружность грудной клетки", "становая сила", "все вышеперечисленные"], a: [2] },
+  { id: 58, t: "Гигиена детей и подростков", q: "К физиометрическим показателям физического развития относятся:", o: ["мышечная сила рук", "становая сила мышц спины", "жизненная емкость легких", "осанка", "масса тела"], a: [0, 1, 2] },
+  { id: 59, t: "Гигиена детей и подростков", q: "К соматоскопическим признакам физического развития не относится:", o: ["жироотложение", "форма грудной клетки", "осанка", "форма ног", "форма стопы", "рост"], a: [5] },
+  { id: 60, t: "Гигиена детей и подростков", q: "Для измерения толщины жировой складки используется:", o: ["ростомер", "толстотный циркуль", "скользящий циркуль", "калипер", "антропометр"], a: [3] },
+  { id: 61, t: "Гигиена детей и подростков", q: "Основными условиями для проведения антропометрических исследований являются:", o: ["проведение обследования натощак", "проведение обследования в утренние часы в теплом помещении", "проведение измерений на обнаженном теле", "обследуемый должен находится в положении, соответствующем методике измерений", "наличие стандартизированного антропометрического инструментария"], a: [1, 2, 3, 4] },
+  { id: 62, t: "Гигиена детей и подростков", q: "Школьники с биологическим возрастом меньше паспортного относятся к:", o: ["1 группе здоровья", "2 группе здоровья", "3 группе здоровья"], a: [1] },
+  { id: 63, t: "Гигиена детей и подростков", q: "Для детей преддошкольного возраста характерны следующие анатомо-физиологические особенности:", o: ["в корковой динамике преобладание процессов концентрации над иррадиацией", "смена молочных зубов на постоянные", "относительно равномерное увеличение размеров тела, годовая прибавка составляет 5-8 см", "высокая всасывательная и низкая секреторная способность ЖКТ", "все выше перечисленные особенности"], a: [2] },
+  { id: 64, t: "Гигиена детей и подростков", q: "Наиболее эффективно снимает утомление у школьников после умственной нагрузки:", o: ["чтение интересной книги", "игра в шахматы", "игра в футбол", "компьютерные игры", "просмотр телефильма"], a: [2] },
+  { id: 65, t: "Гигиена детей и подростков", q: "Показанием к началу физкультурных минут на уроке является:", o: ["появление первоначальных признаков утомления у отдельных учащихся", "появление первоначальных признаков утомления у большинства учащихся", "20-я минута 45-минутного урока", "30-я минута 45-минутного урока"], a: [1] },
+  { id: 66, t: "Гигиена детей и подростков", q: "Гигиеническая эффективность урока физкультуры для школьников основной медицинской группы характеризуется показателями:", o: ["моторная плотность урока – 60%, максимальный прирост пульса – 50%, восстановление его к концу урока", "моторная плотность урока – 60-80%, максимальный прирост пульса – 80-100%, восстановление его на 3-й минуте после урока", "моторная плотность урока – 80%, максимальный прирост пульса – 110%, восстановление его на 7-й минуте после урока", "моторная плотность урока – 50%, максимальный прирост пульса – 100%, восстановление его на 3-й минуте после урока"], a: [1] },
+  { id: 67, t: "Гигиена детей и подростков", q: "Для обеспечения правильной позы учащихся во время занятий дистанция сиденья парты должна быть:", o: ["нулевой", "положительной", "отрицательной", "малой", "большой"], a: [2] },
+  { id: 68, t: "Гигиена детей и подростков", q: "Гигиенические принципы составления расписания занятий:", o: ["учет трудности предмета", "учет физиологической кривой дневной и недельной работоспособности", "расположение занятий с динамическим компонентом в часы и дни наивысшей работоспособности", "расположение занятий с динамическим компонентом в часы и дни начинающегося утомления", "расположение занятий с динамическим компонентом в часы и дни выраженного утомления"], a: [0, 1, 3] },
+  { id: 69, t: "Гигиена детей и подростков", q: "Ведущим критерием для определения номера парты при рассаживании учеников считается:", o: ["рост", "осанка", "наличие нарушений слуха", "наличие нарушений зрения", "наличие хронических заболеваний"], a: [0] },
+
+  // 70-82: Больничная гигиена
+  { id: 70, t: "Больничная гигиена", q: "Площадь на одну койку в соматическом отделении больницы должна составлять не менее (кв.м):", o: ["5", "6", "7", "8", "9"], a: [2] },
+  { id: 71, t: "Больничная гигиена", q: "Минимальный инсоляционный режим предполагает ориентацию окон палат на:", o: ["северо-запад", "запад", "восток", "юго-запад"], a: [0] },
+  { id: 72, t: "Больничная гигиена", q: "Система кондиционирования должна обеспечивать относительную влажность воздуха в помещении (%):", o: ["45 – 55", "55 – 60", "60 – 65", "65 - 70"], a: [1] },
+  { id: 73, t: "Больничная гигиена", q: "Нагревание окружающих предметов при контакте с организмом человека называется:", o: ["кондукцией", "конвекцией", "испарением"], a: [0] },
+  { id: 74, t: "Больничная гигиена", q: "Больничные отделения, которые целесообразно размещать в отдельных корпусах при смешанной системе застройки:", o: ["родильное", "хирургическое", "детское", "терапевтическое", "инфекционное"], a: [0, 2, 4] },
+  { id: 75, t: "Больничная гигиена", q: "Оптимальной температурой в палатах интенсивной терапии, родовых и ожоговых отделениях является:", o: ["18°С", "20°С", "22°С", "24°С"], a: [2] },
+  { id: 76, t: "Больничная гигиена", q: "Бокс от полубокса отличает:", o: ["наличие шлюза со стороны центрального коридора", "отсутствие шлюза со стороны центрального коридора", "наличие отдельного входа с улицы", "наличие помещения для санитарной обработки"], a: [2] },
+  { id: 77, t: "Больничная гигиена", q: "Количество боксированных палат в отделениях для детей до 3-х лет должно составлять (в %):", o: ["50", "70", "80", "90", "100"], a: [4] },
+  { id: 78, t: "Больничная гигиена", q: "Самостоятельные системы приточно-вытяжной вентиляции в больницах предусматриваются для:", o: ["операционного блока", "родовых залов", "палатных секций терапевтического отделения", "палат новорожденных", "рентгеновских кабинетов"], a: [0, 1, 3, 4] },
+  { id: 79, t: "Больничная гигиена", q: "Система приточной вентиляции обязательно должна быть оборудована бактериальными фильтрами для следующих лечебных подразделений:", o: ["операционные", "послеоперационные", "палаты интенсивной терапии", "палаты для больных с ожогами", "предродовые палаты", "палаты новорожденных"], a: [0, 2, 3, 5] },
+  { id: 80, t: "Больничная гигиена", q: "Оптимальная ориентация окон операционных на:", o: ["юг", "север", "запад", "восток"], a: [1] },
+  { id: 81, t: "Больничная гигиена", q: "Главным резервуаром ВБИ (внутрибольничных инфекций) являются:", o: ["предметы ухода за больными", "бактерионосители", "аппараты искусственного дыхания", "хирургические инструменты", "больничная пища"], a: [1] },
+  { id: 82, t: "Больничная гигиена", q: "Предметы ухода за больными, относящиеся к категории «критических», стерилизуют:", o: ["в автоклаве", "изопропиловым спиртом", "гипохлоритом натрия", "раствором йодоформа", "всем вышеперечисленным"], a: [0] },
+
+  // 83-296: Гигиена питания
+  { id: 83, t: "Гигиена питания", q: "Калорийность питания должна:", o: ["соответствовать энергозатратам", "превышать энергозатраты на 10%", "превышать энергозатраты на 20%", "превышать энергозатраты на 30%"], a: [0] },
+  { id: 84, t: "Гигиена питания", q: "К пищевым веществам энергетического назначения относятся:", o: ["белки", "витамины", "жиры", "макроэлементы"], a: [2] },
+  { id: 85, t: "Гигиена питания", q: "Пищевыми веществами пластического назначения являются:", o: ["белки", "жиры", "углеводы", "минеральные вещества"], a: [0] },
+  { id: 86, t: "Гигиена питания", q: "По преимущественной роли в питании витамины и минеральные вещества относятся к группе:", o: ["энергетического назначения", "пластического назначения", "регуляторного назначения", "функционального назначения"], a: [2] },
+  { id: 87, t: "Гигиена питания", q: "Суточная потребность в белке взрослого человека составляет в среднем:", o: ["50-60 г", "70-80 г", "80-120 г", "100-120 г", "120-150 г"], a: [2] },
+  { id: 88, t: "Гигиена питания", q: "При полноценном питании белки животного происхождения в суточном рационе составляют:", o: ["20-30%", "30-40%", "40-50%", "55-60%", "60-70%"], a: [3] },
+  { id: 89, t: "Гигиена питания", q: "В суточном рационе взрослого человека количество жиров в среднем должно составлять:", o: ["30-40 г", "50-60 г", "70-80 г", "80-100 г", "100-120 г"], a: [4] },
+  { id: 90, t: "Гигиена питания", q: "Оптимальное содержание растительных жиров в питании взрослого человека составляет:", o: ["10-15 %", "15-20 %", "25-30 %", "30-40 %", "40-45 %"], a: [2] },
+  { id: 91, t: "Гигиена питания", q: "Оптимальным соотношением белков, жиров и углеводов в рационах взрослого трудоспособного населения является:", o: ["1:1:4", "1:0,8:5", "1:1,2:4,6", "1:1,2:3"], a: [2] },
+  { id: 92, t: "Гигиена питания", q: "Калорический коэффициент белков и углеводов:", o: ["3 ккал", "4 ккал", "5 ккал", "6 ккал"], a: [1] },
+  { id: 93, t: "Гигиена питания", q: "Калорический коэффициент жиров:", o: ["6 ккал", "7 ккал", "8 ккал", "9 ккал"], a: [3] },
+  { id: 94, t: "Гигиена питания", q: "Общие суточные энерготраты складываются из затрат энергии на:", o: ["основной обмен", "специфическое динамическое действие пищи", "физическую активность", "тепловой обмен"], a: [0, 1, 2] },
+  { id: 95, t: "Гигиена питания", q: "В понятие «режим питания» входит:", o: ["кратность приемов пищи", "интервалы между приемами пищи", "распределение энергетической ценности по приемам пищи", "характер потребляемых за неделю продуктов"], a: [0, 1, 2] },
+  { id: 96, t: "Гигиена питания", q: "Рациональным считается питание:", o: ["соответствующее по калорийности энергозатратам человека", "обеспечивающее минимальный уровень обмена веществ", "обеспечивающее максимальный уровень обмена веществ", "удовлетворяющее потребность человека в эссенциальных элементах"], a: [0] },
+  { id: 97, t: "Гигиена питания", q: "Величина основного обмена зависит от:", o: ["пола", "возраста", "массы тела", "физической активности"], a: [0, 1, 2] },
+  { id: 98, t: "Гигиена питания", q: "Наиболее благоприятное соотношение в рационе взрослого человека между солями кальция и фосфора:", o: ["1:1", "1:1,5", "1:2", "1:2,5", "1:3"], a: [1] },
+  { id: 99, t: "Гигиена питания", q: "Пектиновые вещества обладают следующими свойствами:", o: ["аллергенным", "детоксицирующим", "противомикробным", "канцерогенным", "липотропным"], a: [1] },
+  { id: 100, t: "Гигиена питания", q: "Клетчатка «защищенных» углеводов:", o: ["усиливает действие пищеварительных ферментов", "снижает всасывание углеводов", "замедляет перистальтику кишечника", "ухудшает переваривание жиров", "способствует накоплению холестерина"], a: [1] },
+  { id: 101, t: "Гигиена питания", q: "Калорийность обеда при 3-х разовом питании составляет от общей калорийности:", o: ["30-35%", "40-45%", "45-50%", "50-55%"], a: [1] },
+  { id: 102, t: "Гигиена питания", q: "Калорийность ужина при 3-х разовом питании составляет от общей калорийности:", o: ["15-20%", "20-30%", "30-35%", "35-40%"], a: [1] },
+  { id: 103, t: "Гигиена питания", q: "Калорийность завтрака при 3-х разовом питании составляет от общей калорийности:", o: ["15-20%", "20-25%", "30-35%", "35-40%"], a: [2] },
+  { id: 104, t: "Гигиена питания", q: "Полиненасыщенные жирные кислоты принимают участие в:", o: ["синтезе простагландинов", "повышении толерантности к канцерогенам", "снижении в плазме общего холестерина", "синтезе клеточных и субклеточных мембран"], a: [0, 1, 2, 3] },
+  { id: 105, t: "Гигиена питания", q: "Главной особенностью калия является:", o: ["образование буферных систем организма", "активация биосинтеза гормонов", "транспорт аминокислот", "активация ферментов углеводного обмена", "образование костной ткани"], a: [0] },
+  { id: 106, t: "Гигиена питания", q: "Из полиненасыщенных жирных кислот абсолютно незаменимыми являются:", o: ["арахидоновая", "линолевая", "линоленовая", "олеиновая", "пальмитиновая"], a: [1, 2] },
+  { id: 107, t: "Гигиена питания", q: "Избыток жиров в пище приводит к:", o: ["ухудшению усвоения белков", "снижению потребности организма в витаминах", "повышению желудочной секреции", "ускорению эвакуации пищи из желудка", "повышению усвоения кальция и магния"], a: [0] },
+  { id: 108, t: "Гигиена питания", q: "В процессе пищеварения клетчатка:", o: ["замедляет выведение холестерина", "ускоряет пищеварение", "стимулирует перистальтику кишечника", "ухудшает переваривание жиров"], a: [2] },
+  { id: 109, t: "Гигиена питания", q: "К медленно всасывающимся углеводам относится:", o: ["клетчатка", "крахмал", "сахароза", "мальтоза", "фруктоза"], a: [1] },
+  { id: 110, t: "Гигиена питания", q: "Вода от массы тела человека составляет:", o: ["1/3", "2/3", "10 %", "25 %", "50 %"], a: [1] },
+  { id: 111, t: "Гигиена питания", q: "«Агрессивность» жировой ткани заключается в:", o: ["образовании себе подобной ткани с аккумуляцией вредных веществ", "обезвоживании организма", "канцерогенном эффекте"], a: [0] },
+  { id: 112, t: "Гигиена питания", q: "Активно адсорбировать различные химические вещества, в т.ч. токсины, соли тяжелых металлов, и ускорять их выведение из организма способны:", o: ["белки", "гликоген", "ПНЖК", "пектиновые вещества", "витамины"], a: [3] },
+  { id: 113, t: "Гигиена питания", q: "К незаменимым аминокислотам относятся:", o: ["триптофан", "тирозин", "метионин", "аланин", "лизин", "лейцин"], a: [0, 2, 4, 5] },
+  { id: 114, t: "Гигиена питания", q: "К заменимым аминокислотам относятся:", o: ["глутамин", "цистин", "валин", "глицин", "фенилаланин"], a: [0, 1, 3] },
+  { id: 115, t: "Гигиена питания", q: "К незаменимым аминокислотам для детей в возрасте до 1 года относятся:", o: ["серин", "аргинин", "пролин", "гистидин", "аспарагин"], a: [1, 3] },
+  { id: 116, t: "Гигиена питания", q: "Ограничение хлорида натрия в пище рекомендуют при:", o: ["сильном потоотделении", "обильной рвоте", "болезнях почек", "ожогах"], a: [2] },
+  { id: 117, t: "Гигиена питания", q: "К нарушению синтеза белка в организме ведет дефицит:", o: ["заменимых аминокислот", "незаменимых аминокислот", "ПНЖК", "фосфатидов"], a: [1] },
+  { id: 118, t: "Гигиена питания", q: "Наиболее ценным пищевым волокном при интоксикациях является:", o: ["целлюлоза", "лигнин", "пектин", "гемицеллюлоза"], a: [2] },
+  { id: 119, t: "Гигиена питания", q: "Действие на организм человека кальция:", o: ["антиспастическое", "влияние на состояние нервной ткани", "противовоспалительное и десенсибилизирующее", "участие в функции щитовидной железы", "участие в синтезе гемоглобина"], a: [2] },
+  { id: 120, t: "Гигиена питания", q: "Действие на организм человека магния:", o: ["антиспастическое", "влияние на состояние нервной ткани", "противовоспалительное и десенсибилизирующее", "участие в функции щитовидной железы", "участие в синтезе гемоглобина"], a: [0] },
+  { id: 121, t: "Гигиена питания", q: "Действие на организм человека фосфора:", o: ["антиспастическое", "влияние на состояние нервной системы", "противовоспалительное и десенсибилизирующее", "участие в функции щитовидной железы", "участие в синтезе гемоглобина"], a: [1] },
+  { id: 122, t: "Гигиена питания", q: "Действие на организм человека железа:", o: ["антиспастическое", "влияние на состояние нервной системы", "противовоспалительное и десенсибилизирующее", "участие в функции щитовидной железы", "участие в синтезе гемоглобина"], a: [4] },
+  { id: 123, t: "Гигиена питания", q: "Действие на организм человека йода:", o: ["антиспастическое", "влияние на состояние нервной системы", "противовоспалительное и десенсибилизирующее", "участие в функции щитовидной железы", "участие в синтезе гемоглобина"], a: [3] },
+  { id: 124, t: "Гигиена питания", q: "Суточная потребность в йоде взрослого человека составляет в мкг:", o: ["50-100", "100-150", "менее 50", "более 1200"], a: [1] },
+  { id: 125, t: "Гигиена питания", q: "Фолиевая кислота относится к группе:", o: ["жирорастворимых витаминов", "водорастворимых витаминов", "витаминоподобных соединений", "микроэлементов"], a: [1] },
+  { id: 126, t: "Гигиена питания", q: "Ведущую роль в нормальном кроветворении играет:", o: ["никотиновая кислота", "аскорбиновая кислота", "рибофлавин", "цианкобаламин"], a: [3] },
+  { id: 127, t: "Гигиена питания", q: "Липоевая кислота относится к группе:", o: ["жирорастворимых витаминов", "витаминоподобных соединений", "водорастворимых витаминов", "ПНЖК"], a: [1] },
+  { id: 128, t: "Гигиена питания", q: "К витаминоподобным соединениям относится:", o: ["биотин", "никотиновая кислота", "пангамовая кислота", "фолиевая кислота"], a: [2] },
+  { id: 129, t: "Гигиена питания", q: "К триглицеридам (липидам), входящим в состав пищевых жиров, относятся:", o: ["глицерин", "стерины", "жирные кислоты", "пигменты", "фосфолипиды", "витамины"], a: [0, 2] },
+  { id: 130, t: "Гигиена питания", q: "К липоидам, входящим в состав пищевых жиров, относятся:", o: ["глицерин", "стерины", "жирные кислоты", "пигменты", "фосфолипиды", "витамины"], a: [1, 3, 4, 5] },
+  { id: 131, t: "Гигиена питания", q: "К жирным кислотам относятся:", o: ["насыщенные кислоты", "ненасыщенные кислоты", "триглицериды", "фосфолипиды"], a: [0, 1] },
+  { id: 132, t: "Гигиена питания", q: "К полисахаридам относятся:", o: ["крахмал", "клетчатка", "гликоген", "пектиновые вещества", "мальтоза", "сахароза"], a: [0, 1, 2, 3] },
+  { id: 133, t: "Гигиена питания", q: "К неперевариваемым (неусвояемым) полисахаридам относятся:", o: ["крахмал", "пектиновые вещества", "клетчатка", "гликоген"], a: [1, 2] },
+  { id: 134, t: "Гигиена питания", q: "К перевариваемым (усвояемым) полисахаридам относятся:", o: ["сахароза", "гликоген", "крахмал", "пектиновые вещества"], a: [1, 2] },
+  { id: 135, t: "Гигиена питания", q: "Структурным элементом клетчатки является:", o: ["глюкоза", "фруктоза", "мальтоза"], a: [0] },
+  { id: 136, t: "Гигиена питания", q: "К моносахаридам относятся:", o: ["галактоза", "фруктоза", "лактоза", "мальтоза", "глюкоза"], a: [0, 1, 4] },
+  { id: 137, t: "Гигиена питания", q: "К дисахаридам относятся:", o: ["сахароза", "лактоза", "мальтоза", "галактоза"], a: [0, 1, 2] },
+  { id: 138, t: "Гигиена питания", q: "К простым углеводам относятся:", o: ["моносахариды", "дисахариды", "полисахариды"], a: [0, 1] },
+  { id: 139, t: "Гигиена питания", q: "Моно- и дисахариды в углеводной части суточного рациона при сбалансированном питании должны составлять:", o: ["10%", "20%", "30%", "40%"], a: [1] },
+  { id: 140, t: "Гигиена питания", q: "Крахмал и гликоген в углеводной части суточного рациона при сбалансированном питании должны составлять:", o: ["55%", "65%", "75%", "85%"], a: [2] },
+  { id: 141, t: "Гигиена питания", q: "Клетчатка и пектиновые вещества в углеводной части суточного рациона при сбалансированном питании должны составлять:", o: ["2%", "3%", "5%", "7%"], a: [2] },
+  { id: 142, t: "Гигиена питания", q: "В обмене углеводов участвует витамин:", o: ["А", "С", "В1", "Е"], a: [2] },
+  { id: 143, t: "Гигиена питания", q: "Определение темновой адаптации характеризует обеспеченность организма витамином:", o: ["А", "Д", "С", "Е"], a: [0] },
+  { id: 144, t: "Гигиена питания", q: "Витамин Е участвует в:", o: ["формировании костной ткани", "антиоксидантной защите", "гемопоэзе"], a: [1] },
+  { id: 145, t: "Гигиена питания", q: "В формировании костной ткани принимает участие витамин:", o: ["А", "С", "Д", "Е"], a: [2] },
+  { id: 146, t: "Гигиена питания", q: "Нарушение синтеза коллагена в организме человека происходит при дефиците витамина:", o: ["А", "С", "Е", "Д"], a: [1] },
+  { id: 147, t: "Гигиена питания", q: "Окисление ненасыщенных жирных кислот мембран клеток нарушается при дефиците витамина:", o: ["А", "С", "Е", "Д"], a: [2] },
+  { id: 148, t: "Гигиена питания", q: "Нарушение обмена кальция и фосфора в организме происходит при дефиците витамина:", o: ["А", "С", "Е", "Д"], a: [3] },
+  { id: 149, t: "Гигиена питания", q: "Остеопороз вызывается недостаточностью витамина:", o: ["А", "В1", "С", "Д", "Е"], a: [3] },
+  { id: 150, t: "Гигиена питания", q: "Продукты, богатые витамином С в питании:", o: ["овощи и фрукты", "мясо и мясные продукты", "рыба и морепродукты", "молоко и молочные продукты"], a: [0] },
+  { id: 151, t: "Гигиена питания", q: "Наименьшей термоустойчивостью при кулинарной обработке обладает витамин:", o: ["А", "В1", "С", "Д"], a: [2] },
+  { id: 152, t: "Гигиена питания", q: "С дефицитным питанием связаны:", o: ["гастриты, энтериты, колиты", "алиментарная дистрофия", "гиповитаминозы", "подагра"], a: [1, 2] },
+  { id: 153, t: "Гигиена питания", q: "Симптомы Д-витаминной недостаточности:", o: ["анемия", "диарея", "размягчение костей", "деформация костей"], a: [2, 3] },
+  { id: 154, t: "Гигиена питания", q: "Оптимальное соотношение кальция и фосфора отмечается в следующих продуктах:", o: ["творог, молоко", "овощи", "зерновые", "мясо"], a: [0] },
+  { id: 155, t: "Гигиена питания", q: "К симптомам С-витаминной недостаточности относятся:", o: ["разрыхленность десен", "петехии", "кровоточивость десен", "понижение резистентности капилляров", "понижение темновой адаптации"], a: [0, 1, 2, 3] },
+  { id: 156, t: "Гигиена питания", q: "Источники витамина А в питании:", o: ["печень рыб", "печень животных", "яичный желток", "зерновые продукты", "сливочное масло"], a: [0, 1, 2, 4] },
+  { id: 157, t: "Гигиена питания", q: "Источники каротина в питании:", o: ["морковь", "манго", "сладкий перец", "абрикосы"], a: [0, 2, 3] },
+  { id: 158, t: "Гигиена питания", q: "Источники витамина С (аскорбиновой кислоты) в питании:", o: ["черная смородина", "сладкий перец", "шиповник", "цитрусовые"], a: [0, 1, 2, 3] },
+  { id: 159, t: "Гигиена питания", q: "Источники витамина РР (никотиновой кислоты) в питании:", o: ["мясопродукты", "рыба", "крупы", "куриные яйца", "хлебобулочные изделия", "молочные продкты"], a: [0, 1, 2, 3, 4] },
+  { id: 160, t: "Гигиена питания", q: "Источники рибофлавина (витамина В2) в питании:", o: ["крупа гречневая", "печень говяжья", "молочные продукты", "яйца", "почки говяжьи", "хлеб ржаной"], a: [0, 1, 2, 3, 4, 5] },
+  { id: 161, t: "Гигиена питания", q: "Источники тиамина (витамина В1) в питании:", o: ["рис полированный", "крупа гречневая", "крупа овсяная", "пшено", "дрожжи пивные", "бобовые", "орехи", "хлеб"], a: [1, 2, 3, 4, 5, 6, 7] },
+  { id: 162, t: "Гигиена питания", q: "Основные источники витамина В12 в питании:", o: ["рыба", "молоко", "зеленые овощи", "печень животных"], a: [0, 3] },
+  { id: 163, t: "Гигиена питания", q: "Продукты-источники витамина Д в питании:", o: ["яйца", "овощи", "зерновые", "фрукты"], a: [0] },
+  { id: 164, t: "Гигиена питания", q: "Основные источники витамина К в питании:", o: ["капуста", "молоко", "шпинат", "рыба", "тыква", "пищевая зелень", "томаты"], a: [0, 2, 4, 5, 6] },
+  { id: 165, t: "Гигиена питания", q: "Источники пиридоксина (витамина В6) в питании:", o: ["мука грубого помола", "печень", "рыба", "яйца", "дрожжи пивные", "сыр", "говядина", "соя"], a: [0, 2, 4, 6, 7] },
+  { id: 166, t: "Гигиена питания", q: "Наибольшее количество витамина А содержат:", o: ["сыр", "яйца", "сливки", "масло сливочное", "печень говяжья"], a: [4] },
+  { id: 167, t: "Гигиена питания", q: "«Защищенные» углеводы содержит:", o: ["рис", "хлеб", "гречневая крупа", "манная крупа", "макароны"], a: [2] },
+  { id: 168, t: "Гигиена питания", q: "Основными источниками кальция являются продукты:", o: ["мясо", "яйца", "рыба", "хлеб", "молочные продукты", "крупы", "овощи", "фрукты"], a: [4] },
+  { id: 169, t: "Гигиена питания", q: "Основное значение экстрактивных веществ мяса состоит в:", o: ["усилении секреторной функции пищеварительной системы", "стимуляции всасывания углеводов", "подавлении переваривания жиров", "угнетении секреции желудочного сока"], a: [0] },
+  { id: 170, t: "Гигиена питания", q: "Полиненасыщенными жирными кислотами наиболее богаты:", o: ["мясо кур", "рыба", "баранина", "мясо индеек", "говядина"], a: [1] },
+  { id: 171, t: "Гигиена питания", q: "В пищевом рационе картофель является основным источником:", o: ["белков", "жиров", "кальция", "калия", "магния"], a: [3] },
+  { id: 172, t: "Гигиена питания", q: "Высокие гипохолестеринемические свойства имеют:", o: ["арбузы", "дыни", "картофель", "помидоры", "баклажаны"], a: [4] },
+  { id: 173, t: "Гигиена питания", q: "К липотропным веществам цитрусовых относится:", o: ["фолиевая кислота", "инозит", "витамин Р", "лецитин", "холин"], a: [1] },
+  { id: 174, t: "Гигиена питания", q: "Молочно-кислые продукты:", o: ["обладают антибиотическими свойствами", "стимулируют секрецию пищеварительных желез", "имеют высокое содержание витамина В", "нормализуют моторику кишечника"], a: [0, 1, 2, 3] },
+  { id: 175, t: "Гигиена питания", q: "Наибольшее количество биологически ценных питательных веществ содержится в:", o: ["муке высшего сорта", "муке грубого помола", "полированном рисе", "манной крупе", "макаронах"], a: [1] },
+  { id: 176, t: "Гигиена питания", q: "Большое количество белка содержат следующие продукты:", o: ["белые грибы", "пшеница", "фасоль", "гречневая крупа", "рис"], a: [0, 2] },
+  { id: 177, t: "Гигиена питания", q: "Наименьшее количество витаминов и минеральных веществ содержит крупа:", o: ["манная", "гречневая", "овсяная", "рис", "ячневая"], a: [0] },
+  { id: 178, t: "Гигиена питания", q: "Биологическую ценность молока определяет:", o: ["оптимальное соотношение кальция и фосфора", "мелкодисперсное состояние жиров", "низкая температура плавления жиров", "незаменимые аминокислоты", "казеин-фосфат-кальциевый комплекс"], a: [0, 1, 2, 3, 4] },
+  { id: 179, t: "Гигиена питания", q: "Пищевая ценность большинства злаковых продуктов обеспечивается высоким содержанием:", o: ["белков", "жиров", "углеводов", "микроэлементов", "витамина С"], a: [2] },
+  { id: 180, t: "Гигиена питания", q: "Углеводы в зерновых продуктах представлены в основном:", o: ["крахмалом", "фруктозой", "сахарозой", "пектиновыми веществами", "гликогеном"], a: [0] },
+  { id: 181, t: "Гигиена питания", q: "К заболеваниям белково-энергетической недостаточности относятся:", o: ["цинга", "эндемический зоб", "квашиоркор", "рахит", "ломкость ногтей, гиперкератоз"], a: [2] },
+  { id: 182, t: "Гигиена питания", q: "Наибольшее количество незаменимых аминокислот на 100 г белка содержится в:", o: ["мясе", "рыбе", "молоке", "яйце курином", "пшенице"], a: [3] },
+  { id: 183, t: "Гигиена питания", q: "Для гипервитаминоза Д характерно:", o: ["гиперкальциемия", "гиперкальциурия", "остеопороз трубчатых костей", "отложение кальция в мягких тканях и внутренних органах"], a: [0, 1, 2, 3] },
+  { id: 184, t: "Гигиена питания", q: "К болезням пищевых недостаточностей относят:", o: ["квашиоркор", "ломкость ногтей, гиперкератоз", "алиментарный маразм", "эндемический зоб"], a: [0, 2] },
+  { id: 185, t: "Гигиена питания", q: "Из гиповитаминозов наиболее часто встречается недостаток:", o: ["ретинола", "тиамина", "рибофлавина", "аскорбиновой кислоты", "фолиевой кислоты"], a: [3] },
+  { id: 186, t: "Гигиена питания", q: "Дерматит, диарея и деменция являются симптомами алиментарного заболевания:", o: ["рахита", "пеллагры", "квашиоркора", "бери-бери"], a: [1] },
+  { id: 187, t: "Гигиена питания", q: "К числу достоинств бобовых культур относят:", o: ["высокое содержание грубой клетчатки", "наличие термостабильных ингибиторов протеолитических ферментов", "содержание белков богатых лизином", "трудное переваривание и усвоение"], a: [2] },
+  { id: 188, t: "Гигиена питания", q: "Суточная потребность в аскорбиновой кислоте у взрослых в мг:", o: ["60", "70", "80", "90"], a: [3] },
+  { id: 189, t: "Гигиена питания", q: "«Защищенные» углеводы содержат продукты:", o: ["кукуруза", "баклажаны", "капуста", "гречневая крупа"], a: [0, 1, 2, 3] },
+  { id: 190, t: "Гигиена питания", q: "Систематическое поступление белка в недостаточном количестве приводит к:", o: ["снижению резистентности организма к внешним воздействиям", "снижению памяти", "уменьшению массы тела", "уменьшению толщины подкожно-жирового слоя"], a: [0, 1, 2, 3] },
+  { id: 191, t: "Гигиена питания", q: "К водорастворимым витаминам относится:", o: ["пангамовая кислота", "парааминобензойная кислота", "карнитин", "витамин U", "биотин"], a: [4] },
+  { id: 192, t: "Гигиена питания", q: "Задерживает в организме превращение углеводов в жир и придает высокую биологическую ценность капусте:", o: ["глутаминовая кислота", "тартроновая кислота", "пангамовая кислота", "никотиновая кислота"], a: [1] },
+  { id: 193, t: "Гигиена питания", q: "Значительно больше белков богатых лизином содержит:", o: ["рожь", "фасоль", "пшеница", "овсяная крупа", "гречневая крупа"], a: [1] },
+  { id: 194, t: "Гигиена питания", q: "К продуктам, содержащим сбалансированный комплекс сахаров, который не оказывает гиперхолестеринемического действия, относятся:", o: ["арбузы", "дыни", "помидоры", "яблоки"], a: [0, 1, 2, 3] },
+  { id: 195, t: "Гигиена питания", q: "К пищевым продуктам, обладающим высоким сенсибилизирующим потенциалом, относятся:", o: ["рыба и морепродукты", "нежирная говядина", "томаты", "свинина", "пряности", "яблоки"], a: [0, 2, 3, 4] },
+  { id: 196, t: "Гигиена питания", q: "Наибольшее количество аскорбиновой кислоты содержится в:", o: ["цитрусовых", "капусте цветной", "черной смородине", "клюкве"], a: [2] },
+  { id: 197, t: "Гигиена питания", q: "Недостаток витамина А в пище способствует развитию:", o: ["ангулярного стоматита", "нарушению всасывания кальция в ЖКТ", "кератозу кожи", "нарушению выработки протромбина в печени"], a: [2] },
+  { id: 198, t: "Гигиена питания", q: "Витамин, отсутствие которого в питании вызывает болезнь «Бери-бери»:", o: ["аскорбиновая кислота", "тиамин", "пиридоксин", "рибофлавин"], a: [1] },
+  { id: 199, t: "Гигиена питания", q: "Наиболее полно усваивается железо, содержащееся в:", o: ["яблоках", "мясе", "печени", "гречневой крупе"], a: [1] },
+  { id: 200, t: "Гигиена питания", q: "Очень высокое содержание аскорбиновой кислоты определено в:", o: ["капусте цветной", "луке зеленом", "перце сладком", "кабачках", "шиповнике", "цитрусовых"], a: [2, 4] },
+  { id: 201, t: "Гигиена питания", q: "Мука, содержащая амбарных вредителей в количестве 2-3 экземпляра на 1 кг, относится к группе продуктов:", o: ["доброкачественных", "недоброкачественных", "условно-годных", "суррогатов"], a: [1] },
+  { id: 202, t: "Гигиена питания", q: "Молоко считается фальсифицированным продуктом, если:", o: ["витаминизировано", "фторировано", "содержит крахмал", "содержит жира > 3,5 %", "имеет кислотность > 220", "содержит соду"], a: [2, 5] },
+  { id: 203, t: "Гигиена питания", q: "Разрушению аскорбиновой кислоты при кулинарной обработке пищевых продуктов способствует:", o: ["медленное прогревание продуктов (закладка в холодную воду)", "закладка в горячую воду", "ограничение доступа кислорода (кипячение с закрытой крышкой)", "нагревание в нейтральной и щелочной среде", "наличие доступа кислорода (кипячение с открытой крышкой)", "кислая среда кулинарных изделий"], a: [0, 3, 4] },
+  { id: 204, t: "Гигиена питания", q: "Показатель, характеризующий свежесть молока:", o: ["процентное содержание жира", "удельный вес", "кислотность", "сухой остаток"], a: [2] },
+  { id: 205, t: "Гигиена питания", q: "Хлеб с высокой кислотностью, низкой пористостью, непропеченный относится к группе продуктов:", o: ["доброкачественных", "условно годных", "недоброкачественных", "фальсифицированных", "суррогатов"], a: [1] },
+  { id: 206, t: "Гигиена питания", q: "Молоко с примесью соды относится к группе продуктов:", o: ["доброкачественных", "условно годных", "недоброкачественных", "фальсифицированных", "суррогатов"], a: [3] },
+  { id: 207, t: "Гигиена питания", q: "Снижение уровня белка в питании ниже физиологических потребностей применяется при:", o: ["язвенной болезни желудка и 12-перстной кишки", "ожогах большой площади", "хронической почечной недостаточности", "хронических энтеритах", "туберкулезе легких"], a: [2] },
+  { id: 208, t: "Гигиена питания", q: "Первым этапом проведения санитарной экспертизы качества пищевых продуктов является:", o: ["осмотр партии продуктов", "органолептическое исследование", "знакомство с документами, характеризующими качество продукта", "обобщение данных о продукте", "направление в лабораторию"], a: [2] },
+  { id: 209, t: "Гигиена питания", q: "На изъятие пробы пищевых продуктов для лабораторного исследования оформляют документ:", o: ["протокол исследования продукта", "акт отбора проб пищевых продуктов", "акт обследования пищеблока", "акт санитарной экспертизы", "сертификат качества продукта"], a: [1] },
+  { id: 210, t: "Гигиена питания", q: "Гигиеническая экспертиза пищевых продуктов решает все перечисленные задачи, кроме:", o: ["установления наличия и степени органолептических изменений", "отклонений в химическом составе", "определения степени бактериального загрязнения", "определения характера микрофлоры", "установления сортности пищевого продукта", "установления наличия вредных примесей в продукте"], a: [4] },
+  { id: 211, t: "Гигиена питания", q: "Применение пищевых добавок в производстве пищевых продуктов может производиться с целью:", o: ["улучшения консистенции продукта", "улучшения внешнего вида продукта", "маскировки технологических дефектов", "предупреждения быстрой порчи продукта", "улучшения цвета, запаха, вкуса"], a: [0, 1, 3, 4] },
+  { id: 212, t: "Гигиена питания", q: "На предприятиях торговли и общественного питания необходимо контролировать:", o: ["отсутствие общих, встречных и перекрещивающихся потоков сырья, готовой продукции", "соблюдение поточности движения посетителей, исключение пересечения их с потоком сырья", "исключение пересечения потоков посетителей с производственными процессами", "соблюдение поточности технологического процесса"], a: [0, 1, 2, 3] },
+  { id: 213, t: "Гигиена питания", q: "Отличительной особенностью белка молока является связь его с солями:", o: ["калия", "кальция", "магния", "железа"], a: [1] },
+  { id: 214, t: "Гигиена питания", q: "Продолжительность действия бактерицидных свойств молока зависит от:", o: ["исходной бактериальной обсемененности", "автоматизации и механизации процесса получения молока", "длительности хранения", "температуры охлаждения", "условий и качества очистки при фильтрации"], a: [3] },
+  { id: 215, t: "Гигиена питания", q: "Вареные колбасы относятся к скоропортящимся продуктам вследствие большого содержание в них:", o: ["минеральных веществ", "нитритов", "жиров", "влаги", "углеводов"], a: [3] },
+  { id: 216, t: "Гигиена питания", q: "Специфический белок рыбы:", o: ["ихтулин", "казеин", "миозин", "альбумин"], a: [0] },
+  { id: 217, t: "Гигиена питания", q: "Причины истинного бомбажа консервов:", o: ["замерзание содержимого банки", "дефекты производства и неправильного хранения", "воздействие органических кислот на металл", "жизнедеятельность анаэробных микроорганизмов"], a: [3] },
+  { id: 218, t: "Гигиена питания", q: "Овощи и плоды в питании человека являются источниками:", o: ["белков, жиров, углеводов", "углеводов, пищевых волокон, витаминов, минеральных веществ", "белков, пищевых волокон, витаминов"], a: [1] },
+  { id: 219, t: "Гигиена питания", q: "Партия овсяной крупы, имеющей влажность 15,5%:", o: ["годна для питания без ограничений", "подлежит ускоренной реализации", "списывается на техническую утилизацию"], a: [1] },
+  { id: 220, t: "Гигиена питания", q: "Партию пшеничного хлеба с липким, темным мякишем и запахом валерианы нужно:", o: ["списать на технологическую переработку", "списать на корм животным", "уничтожить"], a: [2] },
+  { id: 221, t: "Гигиена питания", q: "Повышенную санитарно-эпидемиологическую опасность имеют изделия:", o: ["с белковым кремом", "с масляным кремом", "с заварным кремом", "со сливочным кремом"], a: [2] },
+  { id: 222, t: "Гигиена питания", q: "Наиболее всего способствует разрушению аскорбиновой кислоты в баночных консервах:", o: ["повышенная температура хранения", "пониженная температура хранения", "кислая реакция среды"], a: [0] },
+  { id: 223, t: "Гигиена питания", q: "Срок хранения мясных консервов на складах не более:", o: ["1 года", "3 лет", "5 лет", "7 лет"], a: [2] },
+  { id: 224, t: "Гигиена питания", q: "Основной задачей гигиенической экспертизы пищевых продуктов является определение:", o: ["соответствия продукта государственным стандартам", "условий реализации продукта", "пищевой ценности и безвредности продукта для здоровья населения", "органолептических свойств, физико-химических и бактериологических показателей продукта", "эпидемиологической и токсикологической безопасности продукта"], a: [2] },
+  { id: 225, t: "Гигиена питания", q: "Безопасность пищевых продуктов определяется содержанием:", o: ["чужеродных веществ", "воды", "пищевых веществ"], a: [0] },
+  { id: 226, t: "Гигиена питания", q: "Применение молочнокислых продуктов в лечебных целях основано на том, что они содержат:", o: ["молочную кислоту", "пептонизированный белок", "молочнокислые бактерии", "аскорбиновую кислоту"], a: [0, 1, 2] },
+  { id: 227, t: "Гигиена питания", q: "Полный состав незаменимых аминокислот содержат следующие белки мяса:", o: ["миозин", "коллаген", "миоген", "актин", "глобулин"], a: [0, 2, 3, 4] },
+  { id: 228, t: "Гигиена питания", q: "К безазотистым экстрактивным веществам мяса относятся:", o: ["карнозин", "глюкоза", "молочная кислота", "креатин", "гликоген", "пуриновые основания"], a: [1, 2, 4] },
+  { id: 229, t: "Гигиена питания", q: "К азотистым экстрактивным веществам мяса относятся:", o: ["карнозин", "глюкоза", "молочная кислота", "креатин", "гликоген", "пуриновые основания"], a: [0, 3, 5] },
+  { id: 230, t: "Гигиена питания", q: "Мясо – важнейший источник:", o: ["калия", "железа", "кальция", "фосфора"], a: [0, 1, 3] },
+  { id: 231, t: "Гигиена питания", q: "Основными факторами, способствующими развитию микрофлоры в фарше при производстве колбасных изделий, являются:", o: ["высокая влажность", "длительное время выдержки", "высокая степень измельчения", "высокое содержание поваренной соли"], a: [0, 1, 2] },
+  { id: 232, t: "Гигиена питания", q: "Перевариваемость рыбы обусловлена:", o: ["равномерным распределением соединительной ткани в мышцах", "нежной структурой мышечных волокон", "отсутствием эластина в соединительной ткани", "повышенным содержанием влаги в тканях"], a: [0, 1, 2] },
+  { id: 233, t: "Гигиена питания", q: "Гигиеническая экспертиза баночных консервов включает:", o: ["определение герметичности банок", "определение органолептических свойств", "определение физико-химических показателей", "бактериологическое исследование", "изучение санитарно-гигиенического режима производства"], a: [0, 1, 2, 3] },
+  { id: 234, t: "Гигиена питания", q: "Гигиенические требования к качеству пищевых продуктов складываются из следующих основных критериев:", o: ["пищевой ценности", "безопасности", "органолептических свойств", "устойчивости в хранении"], a: [0, 1, 2] },
+  { id: 235, t: "Гигиена питания", q: "Врач, проводящий экспертизу пищевых продуктов, осуществляет:", o: ["проведение органолептического исследования образца", "знакомство с документацией", "проведение лабораторного исследования образца", "осмотр партии продукта", "составление акта экспертизы"], a: [0, 1, 3, 4] },
+  { id: 236, t: "Гигиена питания", q: "При проведении плановой гигиенической экспертизы оформляются:", o: ["акт отбора пищевых продуктов", "акт санитарной экспертизы", "протокол исследования проб пищевых продуктов", "акт санитарного обследования"], a: [0, 1] },
+  { id: 237, t: "Гигиена питания", q: "Наибольшую потенциальную опасность в общественном питании представляют нарушения:", o: ["температурных условий хранения сырья", "сроков реализации полуфабрикатов", "заключительного этапа приготовления и реализации пищи"], a: [2] },
+  { id: 238, t: "Гигиена питания", q: "При построении лечебных рационов должно быть учтено:", o: ["обеспечение физиологических потребностей больного организма в пищевых веществах и энергии", "строгая сбалансированность отдельных пищевых веществ", "местное и общее воздействие пищи на организм", "использование методов механического и химического щажения, разгрузки и контрастных дней"], a: [0, 1, 3] },
+  { id: 239, t: "Гигиена питания", q: "Основными направлениями диетотерапии являются:", o: ["симптоматическое", "метаболическое", "органоспецифическое", "функциональное"], a: [0, 1, 2] },
+  { id: 240, t: "Гигиена питания", q: "В рационах лечебно-профилактического питания предусмотрено уменьшенное содержание:", o: ["поваренной соли", "сахара", "тугоплавких жиров", "растительного масла"], a: [0, 2] },
+  { id: 241, t: "Гигиена питания", q: "В результате употребления пастеризованного молока, полученного от маститных животных, может развиться:", o: ["иерсиниоз", "эшерихиоз", "стафилококковый токсикоз", "ботулизм"], a: [2] },
+  { id: 242, t: "Гигиена питания", q: "Возникновение ботулизма преимущественно связано со следующим видом рыб:", o: ["тресковые", "сельдевые", "карповые", "частиковые", "осетровые"], a: [4] },
+  { id: 243, t: "Гигиена питания", q: "В кондитерских изделиях с заварным кремом стафилококковый токсин не накапливается при температуре:", o: ["4°С", "8°С", "12°С"], a: [0] },
+  { id: 244, t: "Гигиена питания", q: "Заболевания животных, передающиеся через молоко человеку:", o: ["мастит", "бруцеллез", "сальмонеллез", "туберкулез"], a: [1, 3] },
+  { id: 245, t: "Гигиена питания", q: "В патогенезе пищевых токсикоинфекций основную роль играют:", o: ["живые микробы, размножившиеся в пище", "токсины, образовавшиеся в пище в результате размножения микробов"], a: [0] },
+  { id: 246, t: "Гигиена питания", q: "Инкубационный период при стафилококковом токсикозе составляет менее:", o: ["6 часов", "8 часов", "10 часов"], a: [0] },
+  { id: 247, t: "Гигиена питания", q: "Инактивация стафилококкового энтеротоксина в производстве консервов достигается при:", o: ["пастеризации (75 – 80°С)", "кипячении", "стерилизации (112°С – 55 мин)", "стерилизации (120°С – 35 мин)"], a: [3] },
+  { id: 248, t: "Гигиена питания", q: "Расследование пищевого отравления санитарный врач проводит:", o: ["после получения результатов бактериологического и химического анализа пищи", "немедленно после получения экстренного извещения", "с начала следующего за экстренным извещением рабочего дня", "в течение 3-х суток после получения экстренного извещения"], a: [1] },
+  { id: 249, t: "Гигиена питания", q: "При расследовании пищевого отравления санитарный врач обязан установить связь с:", o: ["дирекцией предприятия или учреждения, где работают или учатся пострадавшие", "главным врачом поликлиники", "медицинским работником, оказывавшим первую помощь заболевшим", "родственниками пострадавших"], a: [2] },
+  { id: 250, t: "Гигиена питания", q: "Основными продуктами, с которыми чаще всего связано возникновение токсикоинфекций, являются:", o: ["кондитерские изделия", "молоко и молочные продукты", "мясо и мясопродукты", "овощи"], a: [2] },
+  { id: 251, t: "Гигиена питания", q: "Возбудителем ботулизма является:", o: ["аэроб", "анаэроб"], a: [1] },
+  { id: 252, t: "Гигиена питания", q: "Основным источником возбудителей стафилококковых токсикозов является:", o: ["крупный рогатый скот", "мелкий рогатый скот", "человек"], a: [2] },
+  { id: 253, t: "Гигиена питания", q: "В пищевом продукте, содержащем возбудителя ботулизма, при кипячении в течение 15 минут могут остаться:", o: ["микробы", "споры", "токсины"], a: [1] },
+  { id: 254, t: "Гигиена питания", q: "Пищевые продукты, чаще всего являющиеся причиной возникновения ботулизма:", o: ["рыба соленая домашнего приготовления", "грибные и овощные консервы", "свинина (соленая, копченая) домашнего приготовления", "овощные консервы в томатной заливке промышленного производства"], a: [0, 1, 2] },
+  { id: 255, t: "Гигиена питания", q: "Характерные свойства ботулотоксина:", o: ["устойчивость к действию протеолитических ферментов", "устойчивость к кислому содержимому желудка", "инактивация под действием высокой температуры", "инактивация под действием щелочей", "устойчивость к действию щелочей"], a: [0, 1, 2, 3] },
+  { id: 256, t: "Гигиена питания", q: "Споры возбудителя ботулизма сохраняются:", o: ["в поверхностных слоях почвы", "в иле водоемов, рек", "на фруктах, овощах", "в водопроводной воде"], a: [0, 1, 2] },
+  { id: 257, t: "Гигиена питания", q: "Наиболее характерные клинические симптомы стафилококкового токсикоза:", o: ["многократный понос", "многократная рвота", "боли в эпигастрии", "затруднение глотания", "тошнота"], a: [1, 2, 4] },
+  { id: 258, t: "Гигиена питания", q: "Наиболее характерные симптомы ботулизма:", o: ["диплопия (двоение в глазах)", "тошнота", "дисфония (охриплость голоса)", "затруднение глотания", "рвота"], a: [0, 2, 3] },
+  { id: 259, t: "Гигиена питания", q: "Через зараженное мясо человеку могут передаваться:", o: ["сальмонеллез", "глистные инвазии", "бруцеллез", "дизентерия"], a: [0, 1, 2] },
+  { id: 260, t: "Гигиена питания", q: "Стафилококковые интоксикации чаще бывают связаны с употребление:", o: ["молочных продуктов", "мясных продуктов", "рыбных продуктов", "хлебо-булочных изделий", "овощей и фруктов"], a: [0] },
+  { id: 261, t: "Гигиена питания", q: "Стафилококковые интоксикации имеют инкубационный период:", o: ["1 – 6 часов", "6 – 12 часов", "более 24 часов"], a: [0] },
+  { id: 262, t: "Гигиена питания", q: "Самым сильнодействующим из всех известных бактериальных токсинов является:", o: ["стафилококковый", "ботулинический", "дизентерийный", "сальмонеллезный", "туберкулезный"], a: [1] },
+  { id: 263, t: "Гигиена питания", q: "Ботулинический токсин накапливается в продукте при:", o: ["наличии кислорода", "отсутствии кислорода"], a: [1] },
+  { id: 264, t: "Гигиена питания", q: "Пищевая интоксикация, сопровождающаяся диплопией, дизартрией и дисфагией:", o: ["бруцеллез", "ботулизм", "микотоксикоз", "стафилококковая интоксикация"], a: [1] },
+  { id: 265, t: "Гигиена питания", q: "Заболевания человека, приводящие к инфицированию пищи стафилококками:", o: ["ожоги рук", "панариций", "ревмокардит", "дизентерия", "ангина"], a: [0, 1, 4] },
+  { id: 266, t: "Гигиена питания", q: "Использование фосфатов при производстве колбасных изделий применяется для улучшения их:", o: ["вкуса", "консистенции", "цвета"], a: [1] },
+  { id: 267, t: "Гигиена питания", q: "Наиболее опасное с гигиенической точки зрения свойство пестицидов:", o: ["высокая стойкость во внешней среде", "аллергические свойства", "холинэстеразная активность", "растворимость", "энтеротропизм"], a: [0] },
+  { id: 268, t: "Гигиена питания", q: "Основной путь поступления радионуклидов в организм:", o: ["аэрозольный", "водный", "пищевой", "кожно-резорбтивный"], a: [2] },
+  { id: 269, t: "Гигиена питания", q: "В пищевых продуктах нормируются следующие радионуклиды:", o: ["цезий-137", "стронций-90", "плутоний-239"], a: [0, 1] },
+  { id: 270, t: "Гигиена питания", q: "Признаки, характерные для пищевых токсикоинфекций:", o: ["массовость", "постепенное начало", "хроническое течение", "контагиозность"], a: [0] },
+  { id: 271, t: "Гигиена питания", q: "Предварительный диагноз пищевого отравления ставится на основании:", o: ["клинических симптомов заболевания", "длительности инкубационного периода", "эпидемиологического анамнеза", "характера подозреваемого продукта", "результатов лабораторного исследования"], a: [0, 1, 2, 3] },
+  { id: 272, t: "Гигиена питания", q: "В основе профилактики бактериальных пищевых отравлений лежит:", o: ["уничтожение патогенных бактерий в пище в процессе холодной обработки", "уничтожение патогенных бактерий в пище в процессе тепловой обработки", "предупреждение заражения пищи микроорганизмами", "предупреждение размножения бактерий в пище"], a: [1, 2, 3] },
+  { id: 273, t: "Гигиена питания", q: "Все работники пищеблока должны быть проверены на наличие:", o: ["гельминтов", "шигелл Флекснера или Зонне", "брюшнотифозной палочки", "туберкулезной палочки", "трихинеллеза"], a: [0, 1, 2, 3] },
+  { id: 274, t: "Гигиена питания", q: "В помещении кухни пищеблока запрещается:", o: ["обработка сырья и готовой продукции на одном столе", "смешивание новой пищи со старой", "хранение готовой пищи", "использование одного инвентаря для сырой и вареной продукции", "проветривание открытием окон"], a: [0, 1, 3] },
+  { id: 275, t: "Гигиена питания", q: "Профилактика пищевых отравлений микробной природы включает:", o: ["предупреждение инфицирования пищевых продуктов", "правильную технологическую обработку продуктов", "соблюдение персоналом пищеблока правил личной гигиены", "соблюдение сроков реализации блюд и продуктов"], a: [0, 1, 2, 3] },
+  { id: 276, t: "Гигиена питания", q: "Экстренное извещение о пищевом отравлении направляется в:", o: ["территориальный центр Роспотребнадзора", "городскую поликлинику", "инфекционную больницу"], a: [0] },
+  { id: 277, t: "Гигиена питания", q: "Хлорорганические пестициды в мясе кумулируются преимущественно в:", o: ["мышечной ткани", "жировой ткани", "соединительной ткани"], a: [1] },
+  { id: 278, t: "Гигиена питания", q: "Возбудители пищевых интоксикаций:", o: ["сальмонеллы", "cl. botulinum", "энтеровирусы", "bac. cereus", "золотистый стафилококк"], a: [1, 4] },
+  { id: 279, t: "Гигиена питания", q: "Гельминтозы, передающиеся человеку с рыбой:", o: ["тениидоз", "эхинококкоз", "аскаридоз", "описторхоз", "трихинеллез", "энтеробиоз", "дифиллоботриоз"], a: [3, 6] },
+  { id: 280, t: "Гигиена питания", q: "Гельминтозы, передающиеся человеку при употреблении в пищу мяса:", o: ["тениидоз", "аскаридоз", "трихинеллез", "дифиллоботриоз"], a: [0, 2] },
+  { id: 281, t: "Гигиена питания", q: "Развитие токсикоинфекции, вызываемой кишечной палочкой, обусловлено:", o: ["поступлением в организм массивного количества живых микробов и воздействием эндотоксинов, освобождающихся при гибели микробов", "воздействием экзотоксинов, поступивших с пищевыми продуктами", "размножением в организме живых возбудителей, поступивших с пищевыми продуктами в небольшом количестве"], a: [0] },
+  { id: 282, t: "Гигиена питания", q: "Пищевое отравление при употреблении пищи, содержащей токсины микроскопических грибков относится к:", o: ["микотоксикозам", "бактериотоксикозам", "кишечным инфекциям", "отравлениям ядовитыми грибами"], a: [0] },
+  { id: 283, t: "Гигиена питания", q: "Употребление в пищу злаков, загрязненных спорыньей, приводит к развитию:", o: ["пеллагры", "эрготизма", "алиментарно-токсической алейкии", "афлотоксикоза", "бери-бери"], a: [1] },
+  { id: 284, t: "Гигиена питания", q: "Способностью кумулировать в организме различные вредные вещества, в том числе ядохимикаты, обладает:", o: ["соединительная ткань", "жировая ткань", "костная ткань", "паренхиматозные органы"], a: [1] },
+  { id: 285, t: "Гигиена питания", q: "Канцерогенный эффект на печень оказывают продукты, содержащие:", o: ["фузариотоксины", "скополамин", "афлотоксины", "аманитин", "амигдалин"], a: [2] },
+  { id: 286, t: "Гигиена питания", q: "Эрготизм («антонов огонь») возникает при употреблении в пищу:", o: ["злаков, загрязненных спорыньей", "перезимовавшего зерна", "непропеченного хлеба"], a: [0] },
+  { id: 287, t: "Гигиена питания", q: "Алиментарно-токсическая алейкия возникает при употреблении в пищу:", o: ["злаков, загрязненных спорыньей", "перезимовавшего зерна", "непропеченного ржаного хлеба"], a: [1] },
+  { id: 288, t: "Гигиена питания", q: "Психические расстройства наблюдаются при:", o: ["фузариотоксикозах", "афлотоксикозе", "алиментарно-токсической алейкии", "эрготизме"], a: [0] },
+  { id: 289, t: "Гигиена питания", q: "Алиментарно-токсическая алейкия проявляется поражением:", o: ["сердечно-сосудистой системы", "желудочно-кишечного тракта", "эндокринной системы", "кроветворной системы", "дыхательной системы"], a: [3] },
+  { id: 290, t: "Гигиена питания", q: "Условно-патогенные возбудители пищевых токсикоинфекций:", o: ["кишечная палочка", "стрептококки", "энтерококки", "протей"], a: [0, 1, 2, 3] },
+  { id: 291, t: "Гигиена питания", q: "Бруцеллез, как пищевая инфекция, передается через:", o: ["мясные продукты", "молочные продукты", "овощи", "морепродукты", "злаковые"], a: [1] },
+  { id: 292, t: "Гигиена питания", q: "Ядовитое растение, содержащее атропин и вызывающее отравление:", o: ["цикута", "красавка", "семена жмыха", "семена хлопчатника", "плевел опьяняющий"], a: [1] },
+  { id: 293, t: "Гигиена питания", q: "Высокоустойчивый к высушиванию и высоким температурам токсин альфа- и бета-аманитин содержится в:", o: ["мухоморах", "бледной поганке", "строчках", "сморчках", "ложных опятах"], a: [1] },
+  { id: 294, t: "Гигиена питания", q: "Симптомы пищевого отравления бледной поганкой:", o: ["слезотечение, слюнотечение", "резкая боль в животе", "рвота цвета «кофейной гущи»", "мучительная жажда", "усиленное потоотделение", "холероподобный стул с примесью крови"], a: [0, 1, 2, 3, 4, 5] },
+  { id: 295, t: "Гигиена питания", q: "Грибы, вызывающие пищевые отравления:", o: ["бледная поганка", "мухомор", "сыроежка", "строчки"], a: [0, 1, 3] },
+  { id: 296, t: "Гигиена питания", q: "Симптомы пищевого отравления мухоморами:", o: ["рвота цвета «кофейной гущи»", "головные боли, головокружение", "сужение зрачков", "галлюцинации, бред", "судороги", "слезотечение, слюнотечение", "усиленное потоотделение"], a: [1, 2, 3, 4, 5, 6] },
+
+  // 297-343: Гигиена труда
+  { id: 297, t: "Гигиена труда", q: "Работоспособность – это:", o: ["способность человека длительно и продуктивно выполнять определенную работу", "производимая за определенное время работа", "физическая подготовленность", "способность человека выполнять какую-либо работу за определенное время"], a: [0] },
+  { id: 298, t: "Гигиена труда", q: "Факторы, определяющие естественное освещение производственных помещений:", o: ["ориентация и площадь окон", "тип источника света", "высота подвеса светильников", "вид системы освещения"], a: [0] },
+  { id: 299, t: "Гигиена труда", q: "Производственная пыль классифицируется по:", o: ["происхождению", "способу образования", "скорости осаждения", "размерам частиц", "всем перечисленным признакам"], a: [0, 1, 3] },
+  { id: 300, t: "Гигиена труда", q: "ПДК нетоксической пыли в воздухе рабочей зоны составляет, мг/м3:", o: ["1", "2", "4", "5", "10"], a: [4] },
+  { id: 301, t: "Гигиена труда", q: "Асбестоз относится к:", o: ["силикатозам", "силикозам", "металлокониозам", "карбокониозам", "пневмокониозам от смешанной пыли"], a: [0] },
+  { id: 302, t: "Гигиена труда", q: "Высокая запыленность в цехе является причиной такого неспецифического заболевания, как:", o: ["пневмокониоз", "силикоз", "силикатоз", "асбестоз", "бронхит"], a: [4] },
+  { id: 303, t: "Гигиена труда", q: "«Фермерское легкое» развивается при контакте с пылью, содержащей:", o: ["волокна льна", "волокна хлопка", "плесневые грибы", "сажу", "волокна конопли"], a: [2] },
+  { id: 304, t: "Гигиена труда", q: "Силикозы возникают в результате вдыхания пыли:", o: ["угольной", "органической", "железной", "кварцевой", "асбестовой"], a: [3] },
+  { id: 305, t: "Гигиена труда", q: "Бронхиальная астма профессионального характера первично развивается при вдыхании пыли:", o: ["тальковой", "асбестовой", "графитовой", "стеклянной", "волосяной"], a: [4] },
+  { id: 306, t: "Гигиена труда", q: "ПДК силикозоопасной пыли определяется ее:", o: ["дисперсностью", "химическим составом", "структурой частиц", "электрозаряженностью частиц", "адсорбционными свойствами"], a: [1] },
+  { id: 307, t: "Гигиена труда", q: "Снижение содержания пыли в воздухе угольной шахты достигается использованием:", o: ["более мощного оборудования", "мокрого бурения", "респираторов «Лепесток»", "сокращения рабочего дня", "лечебно-профилактического питания"], a: [1] },
+  { id: 308, t: "Гигиена труда", q: "В основе патогенеза вибрационной болезни лежат изменения:", o: ["гемодинамики", "гемопоэза", "психики", "процессов торможения", "процессов иррадиации"], a: [0] },
+  { id: 309, t: "Гигиена труда", q: "Предупреждение вибрационной болезни от воздействия общей вибрации достигается посредством использования:", o: ["виброгасящих рукавиц", "инструментов с удобной рукояткой", "рационального режима труда", "лечебно-профилактического питания", "всех перечисленных мероприятий"], a: [2] },
+  { id: 310, t: "Гигиена труда", q: "При воздействии вибрации, передаваемой на руки, у работающего возникает:", o: ["выраженный спазм капилляров", "повышение вибрационной чувствительности", "понижение вибрационной чувствительности", "снижение мышечной силы", "повышение статической выносливости"], a: [0, 2] },
+  { id: 311, t: "Гигиена труда", q: "Наиболее вероятно, что воздействие общей вибрации вызовет:", o: ["деформацию пальцев", "деформацию суставов", "синдром «мертвого пальца»", "ноющие боли в руках", "гипертензию"], a: [4] },
+  { id: 312, t: "Гигиена труда", q: "Развитию вибрационной болезни способствует в большей степени:", o: ["перегревание", "переохлаждение", "воздействие шума", "воздействие ультразвука", "вдыхание паров кислот и щелочей"], a: [1] },
+  { id: 313, t: "Гигиена труда", q: "Механизм действия оксида углерода на организм человека:", o: ["образование карбоксигемоглобина", "образование метгемоглобина", "блокировка сульфгидрильных групп", "антиферментное"], a: [0] },
+  { id: 314, t: "Гигиена труда", q: "Высокая токсичность характерна для пестицидов группы:", o: ["биологических препаратов", "2,4 - Д", "производных карбаминовой кислоты", "производных хлорфеноксиуксусной кислоты", "фосфорорганических соединений"], a: [4] },
+  { id: 315, t: "Гигиена труда", q: "Изменения картины крови при хроническом отравлении ртутью включают:", o: ["лимфоцитоз", "лимфопению", "лейкоцитоз", "эритроцитоз"], a: [0] },
+  { id: 316, t: "Гигиена труда", q: "Стимулирует выделение свинца из организма:", o: ["пектин", "молоко", "кисломолочные продукты", "рыбные блюда", "мясные блюда"], a: [0] },
+  { id: 317, t: "Гигиена труда", q: "Определение холинэстеразы в сыворотке крови подтверждает диагноз отравления пестицидами группы:", o: ["мышьякосодержащих соединений", "производных хлорфеноксиуксусной кислоты", "ртутьорганических соединений", "фосфорорганических соединений", "хлорорганических соединений"], a: [3] },
+  { id: 318, t: "Гигиена труда", q: "К группе профессиональных инфекций и инвазий животноводов относятся:", o: ["дизентерия", "энтеробиоз", "орнитоз", "аскаридоз", "ботулизм"], a: [2] },
+  { id: 319, t: "Гигиена труда", q: "Работа в условиях повышенного давления может привести к развитию:", o: ["тендомиозита", "катаракты", "вибрационной болезни", "кессонной болезни", "тромбофлебита"], a: [3] },
+  { id: 320, t: "Гигиена труда", q: "К опасным относятся производственные факторы, способные привести к:", o: ["тяжелому профзаболеванию", "длительному профзаболеванию", "травме", "хроническому профзаболеванию", "групповому профзаболеванию"], a: [2] },
+  { id: 321, t: "Гигиена труда", q: "К числу промышленных канцерогенов относится:", o: ["сернистый ангидрид", "двуокись кремния", "асбест", "ртуть", "свинец"], a: [2] },
+  { id: 322, t: "Гигиена труда", q: "Электроофтальмия возникает в результате воздействия:", o: ["рентгеновского излучения", "ультрафиолетового излучения", "лазерного излучения", "электромагнитных полей", "инфракрасного излучения"], a: [1] },
+  { id: 323, t: "Гигиена труда", q: "Результатом воздействия шума на орган слуха является:", o: ["острый отит", "хронический отит", "кохлеарный неврит", "хронический тимпанит", "подострый мастоидит"], a: [2] },
+  { id: 324, t: "Гигиена труда", q: "Наибольшую биологическую опасность представляет инфразвук частотой, Гц:", o: ["0,8", "8", "18", "80", "180"], a: [1] },
+  { id: 325, t: "Гигиена труда", q: "На орган слуха в большей степени влияет шум:", o: ["низкочастотный", "среднечастотный", "высокочастотный", "сверхвысокочастотный", "ультравысокочастотный"], a: [2] },
+  { id: 326, t: "Гигиена труда", q: "Свинец депонируется преимущественно в:", o: ["печени", "костях", "почках", "эритроцитах", "нервной системе"], a: [1] },
+  { id: 327, t: "Гигиена труда", q: "Предварительным медицинским осмотрам подлежат:", o: ["лица, имеющее хронические заболевания", "лица, которые будут выполнять работы особой опасности в неблагоприятных условиях работы", "лица, поступающие на работу с опасными, вредными веществами и неблагоприятными производственными факторами, предусмотренными в специальных перечнях", "все вновь принимаемые на предприятие работники", "лица, принимаемые на административную должность"], a: [2] },
+  { id: 328, t: "Гигиена труда", q: "Средствами индивидуальной защиты от воздействия ЭМИ радиочастотного диапазона являются:", o: ["респираторы", "беруши", "очки, щитки, спецодежда, выполненные из радиопоглощающих или радиоотражающих материалов", "воздушное душирование", "все перечисленные"], a: [2] },
+  { id: 329, t: "Гигиена труда", q: "Срок расследования хронического профзаболевания (с момента получения информации) составляет:", o: ["24 ч", "48 ч", "3 суток", "2 недели", "1 месяц"], a: [3] },
+  { id: 330, t: "Гигиена труда", q: "Меры профилактики патологии, связанной с воздействием ультразвука, включают:", o: ["использование свинцовых экранов", "использование экранов из металлической сетки", "кондиционирование воздуха", "лечебно-профилактическое питание", "ограничение контакта с озвучиваемыми средами"], a: [4] },
+  { id: 331, t: "Гигиена труда", q: "К организационным мероприятиям по профилактике профзаболеваний можно отнести:", o: ["периодические медосмотры", "использование средств индивидуальной защиты", "сокращенный рабочий день", "лечебно-профилактическое питание", "устройство эффективной вентиляции"], a: [2] },
+  { id: 332, t: "Гигиена труда", q: "Одним из технологических мероприятий по профилактике профзаболеваний является:", o: ["производственная музыка", "нормирование состояния производственной среды", "контроль за состоянием производственной среды", "дистанционное управление", "промышленная вентиляция"], a: [3] },
+  { id: 333, t: "Гигиена труда", q: "В результате воздействия ультразвука наиболее характерно поражение:", o: ["миокарда", "нервной системы", "эндокринной системы", "мышц конечностей", "периферических сосудов"], a: [1] },
+  { id: 334, t: "Гигиена труда", q: "Профилактика неблагоприятных эффектов инфразвука достигается:", o: ["экранированием источника инфразвука", "использованием крупногабаритных машин", "увеличением частоты оборотов", "уменьшением частоты оборотов", "лечебно-профилактическим питанием"], a: [2] },
+  { id: 335, t: "Гигиена труда", q: "Статическая работа быстрее приводит к утомлению, потому что:", o: ["длительно возбужден ограниченный участок коры", "возбуждаются многие участки коры", "формируется динамический стереотип", "не формируется динамический стереотип", "сокращаются многие мышечные группы"], a: [0] },
+  { id: 336, t: "Гигиена труда", q: "Признаком хронического отравления сернистым ангидридом является:", o: ["хронический холецистит", "атрофический ринит", "язвенный колит", "вегетативный полиневрит", "гипертензия"], a: [1] },
+  { id: 337, t: "Гигиена труда", q: "Признаком поражения периферической нервной системы при свинцовой интоксикации является:", o: ["гиперемия кистей и стоп", "гипертермия кистей и стоп", "гиперестезия на кистях и стопах", "гипостезия на кистях и стопах", "гипертонус мышц кистей и стоп"], a: [3] },
+  { id: 338, t: "Гигиена труда", q: "Через неповрежденную кожу проникают пестициды группы:", o: ["хлорорганических соединений", "фосфорорганических соединений", "ртутьорганических соединений", "производных карбаминовой кислоты", "все перечисленные"], a: [4] },
+  { id: 339, t: "Гигиена труда", q: "Санитарно-гигиенические мероприятия по профилактике профзаболеваний включают:", o: ["внедрение замкнутых технологий", "исключение из производства токсичных веществ", "ритмичность трудового процесса", "использование средств индивидуальной защиты", "лечебно-профилактическое питание"], a: [3] },
+  { id: 340, t: "Гигиена труда", q: "Диагноз острого профессионального заболевания может быть изменен в:", o: ["городской поликлинике", "врачебном здравпункте", "диспансере", "клинике профессиональных заболеваний", "всех перечисленных учреждениях"], a: [3] },
+  { id: 341, t: "Гигиена труда", q: "По результатам специального расследования профзаболевания составляется:", o: ["экстренное извещение об остром профзаболевании", "извещение о хроническом профзаболевании", "акт расследования профзаболевания", "санитарно-гигиеническая характеристика условий труда", "все перечисленные документы"], a: [2] },
+  { id: 342, t: "Гигиена труда", q: "Экстренное извещение об остром профессиональном заболевании направляется в:", o: ["территориальный Роспотребнадзор", "здравпункт предприятия", "городскую поликлинику", "клинику профзаболеваний", "все перечисленные учреждения"], a: [0] },
+  { id: 343, t: "Гигиена труда", q: "Извещающий о хроническом профзаболевании документ направляется в Роспотребнадзор после установления окончательного диагноза в течение:", o: ["12 ч", "24 ч", "48 ч", "3-х суток", "7-ми суток"], a: [3] },
+
+  // 344-366: Радиационная гигиена
+  { id: 344, t: "Радиационная гигиена", q: "Ионизирующим действием обладает:", o: ["лазерное излучение", "радиоволны", "инфракрасное излучение", "гамма-излучение"], a: [3] },
+  { id: 345, t: "Радиационная гигиена", q: "К компонентам естественного радиационного фона относится:", o: ["радиоактивные отходы", "активность атомных электростанций", "последствия техногенных радиационных катастроф", "космическое излучение"], a: [3] },
+  { id: 346, t: "Радиационная гигиена", q: "К компонентам искусственного радиационного фона относится:", o: ["УФ-излучение", "активность природных изотопов", "последствия техногенных радиационных катастроф", "космическое излучение"], a: [2] },
+  { id: 347, t: "Радиационная гигиена", q: "Органами – мишенями для лазерного излучения являются:", o: ["кожа", "головной мозг", "костный мозг", "гонады", "глаза"], a: [0, 4] },
+  { id: 348, t: "Радиационная гигиена", q: "Наибольшая опасность для медицинского персонала при работе с открытыми источниками ИИ представляет:", o: ["возможность внешнего гамма-облучения", "возможность внешнего альфа-облучения", "возможность внутреннего альфа- и бета-облучения", "возможность внутреннего гамма-облучения"], a: [2] },
+  { id: 349, t: "Радиационная гигиена", q: "Ко второй группе критических органов относится:", o: ["все тело", "стопы", "желудочно-кишечный тракт", "гонады", "кожа"], a: [2] },
+  { id: 350, t: "Радиационная гигиена", q: "Единицей измерения поглощенной дозы является:", o: ["Грей", "Рентген", "Кюри", "бэр", "Кулон/кг"], a: [0] },
+  { id: 351, t: "Радиационная гигиена", q: "Повреждающее действие ИИ снижает:", o: ["холод", "ультрафиолетовое облучение", "шум", "вибрация"], a: [0] },
+  { id: 352, t: "Радиационная гигиена", q: "Первые изменения в клетках крови, которые удается зафиксировать, наступают при дозе облучения:", o: ["5Р", "10Р", "25Р", "50Р", "75Р"], a: [2] },
+  { id: 353, t: "Радиационная гигиена", q: "Источником ионизирующего излучения в гамма-установках является:", o: ["вакуумная камера", "фосфор-32", "рентгеновская трубка", "таллий-204", "кобальт-60"], a: [4] },
+  { id: 354, t: "Радиационная гигиена", q: "Лучшим материалом для защиты от бета-излучения является:", o: ["свинец", "барий", "стекло", "дерево", "фосфогипс"], a: [2] },
+  { id: 355, t: "Радиационная гигиена", q: "К третьей группе критических органов относится:", o: ["все тело", "кожа", "гонады", "хрусталик глаз", "щитовидная железа"], a: [1] },
+  { id: 356, t: "Радиационная гигиена", q: "Нормативное время генерирования лучей, используемое при расчете защиты временем для рентгеновских кабинетов, составляет:", o: ["1,5 часа за рабочую смену (9 часов в неделю)", "2,5 часа за рабочую смену (15 часов в неделю)", "3,5 часа за рабочую смену (21 час в неделю)", "5 часов за рабочую смену (30 часов в неделю)"], a: [1] },
+  { id: 357, t: "Радиационная гигиена", q: "Периодические медицинские осмотры для персонала, работающего с открытыми источниками ИИ, проводятся:", o: ["1 раз в 24 месяца", "1 раз в 1,5 года", "1 раз в 12 месяцев", "1 раз в 6 месяцев", "1 раз в 3 месяца"], a: [2] },
+  { id: 358, t: "Радиационная гигиена", q: "Единицей измерения активности радиоизотопа является:", o: ["Грей", "рад", "Беккерель", "Рентген", "Зиверт"], a: [2] },
+  { id: 359, t: "Радиационная гигиена", q: "Радиоизотопом, относящимся по степени опасности к группе А (особо высокой радиотоксичности) является:", o: ["фосфор-32", "углерод-14", "йод-131", "стронций-90", "все перечисленные изотопы"], a: [3] },
+  { id: 360, t: "Радиационная гигиена", q: "Наибольшей биологической эффективностью (плотностью ионизации) обладает:", o: ["гамма-излучение", "бета-излучение", "альфа-излучение", "рентгеновское излучение"], a: [2] },
+  { id: 361, t: "Радиационная гигиена", q: "К числу нестохастических эффектов радиационного воздействия относится:", o: ["острая лучевая болезнь", "злокачественные опухоли", "нарушения на генетическом уровне", "врожденные уродства"], a: [0] },
+  { id: 362, t: "Радиационная гигиена", q: "К первой группе критических органов относится:", o: ["хрусталик глаза", "головной мозг", "красный костный мозг", "кровь", "костная ткань"], a: [2] },
+  { id: 363, t: "Радиационная гигиена", q: "При обычной рентгеноскопии (положение торакоскопии) для защиты врача-рентгенолога должно использоваться:", o: ["просвинцованное стекло экрана", "малая защитная ширма", "подэкранный фартук", "все перечисленные средства защиты"], a: [3] },
+  { id: 364, t: "Радиационная гигиена", q: "Для защиты от потока нейтронов используют экраны из материалов:", o: ["с большим количеством атомов цезия", "с большим количеством атомов водорода", "содержащих алюминий", "содержащих свинец", "с большим количеством атомов бериллия"], a: [1] },
+  { id: 365, t: "Радиационная гигиена", q: "Предельно допустимая годовая эквивалентная доза для лиц категории А составляет:", o: ["0,5 бэр", "2 бэра", "10 бэр", "15 бэр", "20 бэр"], a: [1] },
+  { id: 366, t: "Радиационная гигиена", q: "«Правило десяти дней» регулирует порядок проведения рентгенологических процедур для:", o: ["онкологических больных", "женщин детородного возраста", "школьников до 12 лет", "всех перечисленных категорий"], a: [1] },
+
+  // 367-385: Гигиена труда врачей-стоматологов
+  { id: 367, t: "Гигиена труда врачей-стоматологов", q: "Какая минимальная площадь предусмотрена санитарными нормами для размещения одного стоматологического кресла (без дополнительного оборудования)?", o: ["14 м²", "10 м²", "18 м²", "7 м²"], a: [0] },
+  { id: 368, t: "Гигиена труда врачей-стоматологов", q: "Какой нерв чаще всего подвергается компрессии у стоматологов при длительной работе с мелкими инструментами, приводя к развитию синдрома запястного канала?", o: ["Лучевой нерв", "Локтевой нерв", "Срединный нерв", "Мышечно-кожный нерв"], a: [2] },
+  { id: 369, t: "Гигиена труда врачей-стоматологов", q: "С какой периодичностью необходимо менять медицинскую одноразовую маску при непрерывном приеме пациентов?", o: ["Каждые 4–5 часов", "Каждые 2–3 часа или сразу при ее увлажнении", "Один раз в смену (через 6 часов)", "Только после приема пациентов с признаками ОРВИ"], a: [1] },
+  { id: 370, t: "Гигиена труда врачей-стоматологов", q: "Какой спектр оптического излучения от светополимеризационных ламп представляет наибольшую опасность для сетчатки глаз врача-стоматолога при отсутствии защиты?", o: ["Инфракрасный спектр (более 760 нм)", "Коротковолновый ультрафиолет (UVC)", "Длинноволновый ультрафиолет (UVA)", "Синий свет видимого спектра (400–500 нм)"], a: [3] },
+  { id: 371, t: "Гигиена труда врачей-стоматологов", q: "Что образует наибольшую биологическую опасность в воздухе рабочей зоны врача-стоматолога при препарировании твердых тканей зуба турбинным наконечником?", o: ["Пары метилметакрилата", "Мелкодисперсный аэрозоль из охлаждающей воды, слюны, крови и микроорганизмов", "Озон от ультрафиолетовых облучателей", "Пыль гипса и слепочных масс"], a: [1] },
+  { id: 372, t: "Гигиена труда врачей-стоматологов", q: "Какое первое действие должен предпринять врач-стоматолог при аварийной ситуации (уколе или порезе загрязненным инструментом)?", o: ["Немедленно ввести противостолбнячную сыворотку", "Снять перчатку рабочей поверхностью внутрь, выдавить каплю крови из ранки, вымыть руки с мылом и обработать 70% спиртом", "Наложить жгут выше места повреждения", "Залить рану 3% перекисью водорода и продолжать прием пациента"], a: [1] },
+  { id: 373, t: "Гигиена труда врачей-стоматологов", q: "К какому классу патологий относится варикозное расширение вен нижних конечностей у врачей-стоматологов?", o: ["Заболевания, связанные с вынужденной статической рабочей позой", "Острые инфекционные заболевания", "Токсические поражения", "Наследственные генетические мутации"], a: [0] },
+  { id: 374, t: "Гигиена труда врачей-стоматологов", q: "Какое токсическое вещество может выделяться в воздух рабочей зоны при замешивании и полимеризации базисных пластмасс для зубных протезов?", o: ["Ртуть", "Хлорпикрин", "Метилметакрилат", "Формальдегид"], a: [2] },
+  { id: 375, t: "Гигиена труда врачей-стоматологов", q: "При работе с каким материалом в стоматологии исторически существовал наибольший риск развития хронической интоксикации ртутью (меркуриализма)?", o: ["Силикатные цементы", "Компомеры", "Стеклоиономерные цементы", "Серебряная амальгама"], a: [3] },
+  { id: 376, t: "Гигиена труда врачей-стоматологов", q: "Какой тип вентиляции обязательно должен быть предусмотрен в лечебных кабинетах стоматологической клиники?", o: ["Только естественная вентиляция (проветривание)", "Приточно-вытяжная вентиляция с механическим побуждением", "Только вытяжная вентиляция без притока", "Рециркуляционная система без забора наружного воздуха"], a: [1] },
+  { id: 377, t: "Гигиена труда врачей-стоматологов", q: "Какой уровень освещенности общего освещения рекомендуется поддерживать на рабочем столике и в зоне манипуляций в кабинете стоматолога (без учета бестеневого светильника)?", o: ["Не менее 150 люкс", "Не менее 300 люкс", "Не менее 500 люкс", "Не менее 2000 люкс"], a: [2] },
+  { id: 378, t: "Гигиена труда врачей-стоматологов", q: "Какое воздействие высокочастотного шума и вибрации от турбинных и ультразвуковых наконечников наиболее характерно для стоматологов при многолетнем стаже?", o: ["Нейросенсорная тугоухость и ангиоспастические нарушения пальцев рук", "Отит среднего уха", "Катаракта", "Аносмия (потеря обоняния)"], a: [0] },
+  { id: 379, t: "Гигиена труда врачей-стоматологов", q: "Какая рабочая поза врача-стоматолога считается наиболее эргономичной и безопасной для позвоночника?", o: ["Постоянная работа стоя с наклоном туловища вперед", "Работа сидя с прямой спиной, бедра и голени под углом 90–105°, стопы полностью на полу", "Работа сидя с наклоном туловища вбок и поворотом шеи более 45°", "Полулежачее положение на операционном стуле с опорой на подлокотник одной руки"], a: [1] },
+  { id: 380, t: "Гигиена труда врачей-стоматологов", q: "Какая альтернатива рекомендуется врачам-стоматологам при развитии аллергического контактного дерматита на латекс?", o: ["Присыпка рук тальком перед надеванием латексных перчаток", "Использование тонких тканевых перчаток без барьерных свойств", "Переход на нитриловые или неопреновые неопудренные перчатки", "Мытье рук спиртом перед надеванием перчаток"], a: [2] },
+  { id: 381, t: "Гигиена труда врачей-стоматологов", q: "Какое индивидуальное средство защиты обязательно для использования врачом при выполнении дентальной рентгенографии непосредственно в кабинете у кресла?", o: ["Респиратор класса FFP3", "Свинцовый фартук или защитная ширма, соблюдение дистанции", "Защитный латексный халат", "Очки со светофильтром от ультрафиолета"], a: [1] },
+  { id: 382, t: "Гигиена труда врачей-стоматологов", q: "Какова рекомендуемая минимальная продолжительность гигиенической обработки рук спиртосодержащим кожным антисептиком методом втирания?", o: ["Не менее 20–30 секунд", "5–10 секунд", "Не менее 2 минут", "Не менее 5 минут"], a: [0] },
+  { id: 383, t: "Гигиена труда врачей-стоматологов", q: "Какой фактор производственной среды относится к психоэмоциональным вредностям в профессии стоматолога?", o: ["Акриловый пылевой аэрозоль", "Ультрафиолетовая радиация бактерицидных ламп", "Высокая плотность контакта с пациентами, испытывающими страх и боль, риск эмоционального выгорания", "Локальная вибрация стоматологического наконечника"], a: [2] },
+  { id: 384, t: "Гигиена труда врачей-стоматологов", q: "Какое оборудование в стоматологической установке снижает распространение микробного аэрозоля в воздухе рабочей зоны более чем на 80–90%?", o: ["Слюноотсос низкой мощности", "Мощный пылесос (эвакуатор аэрозоля / аспирационная система высокой производительности)", "Плевательница с постоянным смывом", "Светодиодный бестеневой светильник"], a: [1] },
+  { id: 385, t: "Гигиена труда врачей-стоматологов", q: "Какой фактор зрительной среды чаще всего вызывает астенопию (быструю утомляемость глаз) у врача-стоматолога в течение смены?", o: ["Работа при рассеянном дневном свете", "Использование бинокуляров с нейтральным увеличением", "Резкий перепад яркости между операционным полем (полостью рта) и окружающим пространством кабинета", "Применение теплого спектра ламп в потолочных светильниках"], a: [2] }
+];
+
+// ============================================================================
+// СОСТОЯНИЕ ПРИЛОЖЕНИЯ И ЛОГИКА
+// ============================================================================
+const STORAGE_ERR_KEY = "hygiene_2026_errors_v1";
+let savedErrors = new Set(JSON.parse(localStorage.getItem(STORAGE_ERR_KEY) || "[]"));
+
+let trainList = [];
+let trainIdx = 0;
+let trainUserAnswers = []; // массив массивов выбранных индексов (в отображаемом порядке)
+let trainChecked = [];
+let trainOptMaps = []; // для каждого вопроса массив исходных индексов опций
+
+let examList = [];
+let examIdx = 0;
+let examUserAnswers = [];
+let examTimerId = null;
+let examSecondsLeft = 0;
+
+function showMsg(txt) {
+  document.getElementById("msg-text").textContent = txt;
+  document.getElementById("msg-box").classList.remove("hidden");
+}
+function hideMsg() {
+  document.getElementById("msg-box").classList.add("hidden");
+}
+
+function saveErrors() {
+  localStorage.setItem(STORAGE_ERR_KEY, JSON.stringify([...savedErrors]));
+  document.getElementById("errCountBadge").textContent = savedErrors.size;
+}
+
+function clearSavedErrors() {
+  savedErrors.clear();
+  saveErrors();
+  showMsg("Список сохранённых ошибок очищен.");
+}
+
+function shuffleArr(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function arraysEqualAsSets(a, b) {
+  if (a.length !== b.length) return false;
+  const sa = new Set(a);
+  return b.every(x => sa.has(x));
+}
+
+// Инициализация селектов и вкладок
+function initApp() {
+  document.getElementById("totalCounter").textContent = `${QUESTIONS.length} вопросов`;
+  document.getElementById("errCountBadge").textContent = savedErrors.size;
+
+  const topics = ["Все разделы", ...new Set(QUESTIONS.map(q => q.t))];
+  ["train-topic", "exam-topic", "study-topic"].forEach(selId => {
+    const sel = document.getElementById(selId);
+    sel.innerHTML = topics.map(t => `<option value="${t}">${t}</option>`).join("");
+  });
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  initConspect();
+  renderStudyList();
+}
+
+function switchTab(tabName) {
+  hideMsg();
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+  ["train", "exam", "study", "conspect"].forEach(t => {
+    document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
+  });
+}
+
+// ============================================================================
+// РЕЖИМ: ТРЕНИРОВКА
+// ============================================================================
+function startTraining() {
+  hideMsg();
+  const topic = document.getElementById("train-topic").value;
+  let from = parseInt(document.getElementById("train-from").value, 10) || 1;
+  let to = parseInt(document.getElementById("train-to").value, 10) || QUESTIONS.length;
+  if (from > to) [from, to] = [to, from];
+
+  const doShuffle = document.getElementById("train-shuffle").checked;
+  const doShuffleOpts = document.getElementById("train-shuffle-opts").checked;
+  const onlyErrors = document.getElementById("train-only-errors").checked;
+
+  let filtered = QUESTIONS.filter(q => {
+    if (topic !== "Все разделы" && q.t !== topic) return false;
+    if (q.id < from || q.id > to) return false;
+    if (onlyErrors && !savedErrors.has(q.id)) return false;
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    showMsg(onlyErrors ? "В выбранном диапазоне нет сохранённых ошибок!" : "По выбранным фильтрам вопросов не найдено.");
+    return;
+  }
+
+  trainList = doShuffle ? shuffleArr(filtered) : filtered;
+  trainIdx = 0;
+  trainUserAnswers = trainList.map(() => []);
+  trainChecked = trainList.map(() => false);
+  trainOptMaps = trainList.map(q => {
+    const indices = q.o.map((_, i) => i);
+    return doShuffleOpts ? shuffleArr(indices) : indices;
+  });
+
+  document.getElementById("train-setup").classList.add("hidden");
+  document.getElementById("train-arena").classList.remove("hidden");
+  renderTrainQ();
+}
+
+function exitTraining() {
+  document.getElementById("train-arena").classList.add("hidden");
+  document.getElementById("train-setup").classList.remove("hidden");
+}
+
+function renderTrainQ() {
+  const q = trainList[trainIdx];
+  const optMap = trainOptMaps[trainIdx];
+  const isMulti = q.a.length > 1;
+  const checked = trainChecked[trainIdx];
+  const selected = trainUserAnswers[trainIdx];
+
+  document.getElementById("train-progress").style.width = `${((trainIdx + 1) / trainList.length) * 100}%`;
+  document.getElementById("train-q-num").textContent = `Вопрос ${trainIdx + 1} из ${trainList.length} (№${q.id})`;
+  document.getElementById("train-q-topic").textContent = q.t;
+  document.getElementById("train-q-text").textContent = q.q;
+  document.getElementById("train-multi-hint").classList.toggle("hidden", !isMulti);
+
+  const letters = ["а", "б", "в", "г", "д", "е", "ж", "з"];
+  const container = document.getElementById("train-options");
+  container.innerHTML = "";
+
+  optMap.forEach((origIdx, dispIdx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "option-item";
+    const isSel = selected.includes(origIdx);
+    const isRight = q.a.includes(origIdx);
+
+    if (checked) {
+      btn.classList.add("locked");
+      if (isSel && isRight) btn.classList.add("correct");
+      else if (isSel && !isRight) btn.classList.add("wrong");
+      else if (!isSel && isRight) btn.classList.add("missed");
+    } else if (isSel) {
+      btn.classList.add("selected");
+    }
+
+    btn.innerHTML = `<span class="opt-marker">${isMulti ? (isSel ? "✓" : "") : letters[dispIdx]}</span><span>${q.o[origIdx]}</span>`;
+    if (!checked) {
+      btn.onclick = () => toggleTrainOption(origIdx, isMulti);
+    }
+    container.appendChild(btn);
+  });
+
+  document.getElementById("train-prev-btn").disabled = trainIdx === 0;
+  const actBtn = document.getElementById("train-action-btn");
+  if (!checked) {
+    actBtn.textContent = "Проверить";
+  } else {
+    actBtn.textContent = trainIdx === trainList.length - 1 ? "Завершить" : "Далее →";
+  }
+}
+
+function toggleTrainOption(origIdx, isMulti) {
+  let sel = trainUserAnswers[trainIdx];
+  if (isMulti) {
+    if (sel.includes(origIdx)) trainUserAnswers[trainIdx] = sel.filter(x => x !== origIdx);
+    else trainUserAnswers[trainIdx] = [...sel, origIdx];
+  } else {
+    trainUserAnswers[trainIdx] = [origIdx];
+  }
+  renderTrainQ();
+}
+
+function handleTrainAction() {
+  const q = trainList[trainIdx];
+  if (!trainChecked[trainIdx]) {
+    if (trainUserAnswers[trainIdx].length === 0) {
+      showMsg("Сначала выберите вариант ответа.");
+      return;
+    }
+    hideMsg();
+    trainChecked[trainIdx] = true;
+    const isCorrect = arraysEqualAsSets(trainUserAnswers[trainIdx], q.a);
+    if (isCorrect) savedErrors.delete(q.id);
+    else savedErrors.add(q.id);
+    saveErrors();
+    renderTrainQ();
+  } else {
+    if (trainIdx < trainList.length - 1) {
+      trainIdx++;
+      renderTrainQ();
+    } else {
+      exitTraining();
+      showMsg("Тренировка завершена!");
+    }
+  }
+}
+
+function prevTrainQ() {
+  if (trainIdx > 0) {
+    trainIdx--;
+    renderTrainQ();
+  }
+}
+
+// ============================================================================
+// РЕЖИМ: ЭКЗАМЕН
+// ============================================================================
+function startExam() {
+  hideMsg();
+  const count = parseInt(document.getElementById("exam-count").value, 10);
+  const topic = document.getElementById("exam-topic").value;
+  const mins = parseInt(document.getElementById("exam-time").value, 10);
+
+  let pool = topic === "Все разделы" ? QUESTIONS : QUESTIONS.filter(q => q.t === topic);
+  examList = shuffleArr(pool).slice(0, Math.min(count, pool.length));
+  examIdx = 0;
+  examUserAnswers = examList.map(() => []);
+
+  document.getElementById("exam-setup").classList.add("hidden");
+  document.getElementById("exam-result").classList.add("hidden");
+  document.getElementById("exam-arena").classList.remove("hidden");
+
+  if (examTimerId) clearInterval(examTimerId);
+  const timerEl = document.getElementById("exam-timer");
+  if (mins > 0) {
+    examSecondsLeft = mins * 60;
+    timerEl.classList.remove("hidden");
+    updateExamTimerUI();
+    examTimerId = setInterval(() => {
+      examSecondsLeft--;
+      updateExamTimerUI();
+      if (examSecondsLeft <= 0) finishExam();
+    }, 1000);
+  } else {
+    timerEl.classList.add("hidden");
+  }
+
+  renderExamQ();
+}
+
+function updateExamTimerUI() {
+  const m = Math.floor(examSecondsLeft / 60);
+  const s = examSecondsLeft % 60;
+  document.getElementById("exam-timer").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function renderExamQ() {
+  const q = examList[examIdx];
+  const isMulti = q.a.length > 1;
+  const selected = examUserAnswers[examIdx];
+
+  document.getElementById("exam-progress").style.width = `${((examIdx + 1) / examList.length) * 100}%`;
+  document.getElementById("exam-q-num").textContent = `Вопрос ${examIdx + 1} из ${examList.length}`;
+  document.getElementById("exam-q-topic").textContent = q.t;
+  document.getElementById("exam-q-text").textContent = q.q;
+  document.getElementById("exam-multi-hint").classList.toggle("hidden", !isMulti);
+
+  const letters = ["а", "б", "в", "г", "д", "е", "ж", "з"];
+  const container = document.getElementById("exam-options");
+  container.innerHTML = "";
+
+  q.o.forEach((optText, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "option-item" + (selected.includes(idx) ? " selected" : "");
+    btn.innerHTML = `<span class="opt-marker">${isMulti ? (selected.includes(idx) ? "✓" : "") : letters[idx]}</span><span>${optText}</span>`;
+    btn.onclick = () => {
+      if (isMulti) {
+        if (selected.includes(idx)) examUserAnswers[examIdx] = selected.filter(x => x !== idx);
+        else examUserAnswers[examIdx] = [...selected, idx];
+      } else {
+        examUserAnswers[examIdx] = [idx];
+      }
+      renderExamQ();
+    };
+    container.appendChild(btn);
+  });
+
+  document.getElementById("exam-prev-btn").disabled = examIdx === 0;
+  document.getElementById("exam-next-btn").textContent = examIdx === examList.length - 1 ? "Завершить" : "Далее →";
+}
+
+function prevExamQ() {
+  if (examIdx > 0) { examIdx--; renderExamQ(); }
+}
+
+function nextExamQ() {
+  if (examIdx < examList.length - 1) { examIdx++; renderExamQ(); }
+  else finishExam();
+}
+
+function finishExam() {
+  if (examTimerId) clearInterval(examTimerId);
+  document.getElementById("exam-arena").classList.add("hidden");
+  document.getElementById("exam-result").classList.remove("hidden");
+
+  let correctCount = 0;
+  const reviewContainer = document.getElementById("exam-review-list");
+  reviewContainer.innerHTML = "";
+
+  examList.forEach((q, i) => {
+    const userAns = examUserAnswers[i];
+    const ok = arraysEqualAsSets(userAns, q.a);
+    if (ok) {
+      correctCount++;
+      savedErrors.delete(q.id);
+    } else {
+      savedErrors.add(q.id);
+      const card = document.createElement("div");
+      card.className = "card";
+      card.style.borderLeft = "4px solid var(--err)";
+      const userStr = userAns.length ? userAns.map(idx => q.o[idx]).join("; ") : "Нет ответа";
+      const rightStr = q.a.map(idx => q.o[idx]).join("; ");
+      card.innerHTML = `
+        <div class="q-meta"><span class="q-num">Вопрос №${q.id}</span><span class="q-topic">${q.t}</span></div>
+        <div class="q-text" style="font-size:0.98rem;">${q.q}</div>
+        <div style="color:var(--err); font-size:0.9rem; margin-bottom:6px;"><b>Ваш ответ:</b> ${userStr}</div>
+        <div style="color:var(--ok); font-size:0.9rem;"><b>Правильно:</b> ${rightStr}</div>
+      `;
+      reviewContainer.appendChild(card);
+    }
+  });
+  saveErrors();
+
+  const pct = Math.round((correctCount / examList.length) * 100);
+  document.getElementById("exam-score-circle").innerHTML = `${pct}%<span>результат</span>`;
+  document.getElementById("exam-verdict").textContent = pct >= 90 ? "Отлично (5)!" : pct >= 75 ? "Хорошо (4)!" : pct >= 60 ? "Удовлетворительно (3)" : "Нужно ещё повторить";
+  document.getElementById("exam-summary").textContent = `Правильных ответов: ${correctCount} из ${examList.length}. Ошибок: ${examList.length - correctCount}.`;
+}
+
+function resetExam() {
+  document.getElementById("exam-result").classList.add("hidden");
+  document.getElementById("exam-setup").classList.remove("hidden");
+}
+
+// ============================================================================
+// РЕЖИМ: ЗАУЧИВАНИЕ
+// ============================================================================
+function renderStudyList() {
+  const topic = document.getElementById("study-topic").value;
+  const query = document.getElementById("study-search").value.trim().toLowerCase();
+  const showWrong = document.getElementById("study-show-wrong").checked;
+  const hideAns = document.getElementById("study-hide-ans").checked;
+
+  const list = QUESTIONS.filter(q => {
+    if (topic !== "Все разделы" && q.t !== topic) return false;
+    if (query) {
+      const inQ = q.q.toLowerCase().includes(query) || String(q.id) === query;
+      const inO = q.o.some(opt => opt.toLowerCase().includes(query));
+      if (!inQ && !inO) return false;
+    }
+    return true;
+  });
+
+  const container = document.getElementById("study-list");
+  if (list.length === 0) {
+    container.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">Ничего не найдено</div>`;
+    return;
+  }
+
+  container.innerHTML = list.map(q => {
+    const rightOpts = q.a.map(i => `<li>✓ ${q.o[i]}</li>`).join("");
+    const wrongOpts = showWrong
+      ? `<ul class="study-other-list">${q.o.map((opt, i) => q.a.includes(i) ? "" : `<li>${opt}</li>`).join("")}</ul>`
+      : "";
+    return `
+      <div class="card study-card">
+        <div class="q-meta">
+          <span class="q-num">№${q.id}</span>
+          <span class="q-topic">${q.t}</span>
+        </div>
+        <div class="q-text" style="font-size:1rem; margin-bottom:10px;">${q.q}</div>
+        ${hideAns ? `<button class="btn btn-sm btn-outline" onclick="this.nextElementSibling.classList.remove('hidden'); this.remove();">Показать ответ</button>` : ""}
+        <div class="${hideAns ? "hidden" : ""}">
+          <ul class="study-ans-list">${rightOpts}</ul>
+          ${wrongOpts}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+// ============================================================================
+// РЕЖИМ: КОНСПЕКТ
+// ============================================================================
+function initConspect() {
+  const nav = document.getElementById("conspect-nav");
+  nav.innerHTML = CONSPECT_DATA.map((sec, i) => `
+    <button class="conspect-pill ${i === 0 ? "active" : ""}" onclick="selectConspect('${sec.id}', this)">${sec.title}</button>
+  `).join("");
+  document.getElementById("conspect-body").innerHTML = CONSPECT_DATA[0].html;
+}
+
+function selectConspect(id, btn) {
+  document.querySelectorAll(".conspect-pill").forEach(p => p.classList.remove("active"));
+  btn.classList.add("active");
+  const sec = CONSPECT_DATA.find(s => s.id === id);
+  if (sec) document.getElementById("conspect-body").innerHTML = sec.html;
+}
+
+window.onload = initApp;
+</script>
+</body>
+</html>
